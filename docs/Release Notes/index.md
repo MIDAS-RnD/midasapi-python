@@ -1,6 +1,108 @@
 # Release Notes
 
 
+## Version 1.7.9
+
+Released on - 17 Nov 2026
+
+#### What's New
+
+- Result.atNode() function to quickly get result at single node for a load case.
+
+#### Fixes
+
+- Section CG calculation in Line to Plate utility.
+
+
+
+## Version 1.7.8
+
+Released on - 10 Nov 2026
+
+#### What's New
+
+- Added Composite Section support in the CS Beam Force and Stress result tables.
+
+
+
+## Version 1.7.7
+
+Released on - 29 Oct 2026
+
+#### What's New
+
+- Faster list processing for Structure Groups.
+- Added error messages for LLM models.
+- Improved `Model.getBounds()` and Story auto generate (now uses bounds).
+- Improved Thickness sync.
+- Added Settlement Group for sync.
+- Added clear function for Settlement.
+- Added Moving Load clear.
+- Added `M_Table` input for Table options.
+- Improved Auto Generate of Taper Group.
+- Improvements in `MIDAS_Model`.
+
+#### Fixes
+
+- Fixed `BeamEndRelease` ID calculation.
+- Fixed Heat Source clear.
+- Fixed ID issue for Loft Groups.
+- Fixed Load Combination sync.
+
+
+
+## Version 1.7.6
+
+Released on - 23 Oct 2026
+
+#### What's New
+
+- Added `BeamEndRelease` clear to `Boundary.clear`.
+- Added local configuration file.
+- Added `NX.SHOW_OUTPUT_IN_TERMINAL` to suppress warnings and outputs.
+- Added `NX.SAVE_DEBUG_LOG`.
+- Added `LaunchNX` and `MIDAS_Model`.
+- Improved box select.
+- Added `__quickTimeOut__` option for analyse.
+
+
+
+## Version 1.7.5
+
+Released on - 12 Oct 2026
+
+#### What's New
+
+- Plate: added check for quad vertices in wrong order, which are now fixed automatically.
+- Multiple Structure Groups can now be assigned to nodes.
+- Added `Alignment.mesh` function.
+- Added `utils.CrossBeams()` helper.
+- Added `utils.AlignLocalAxis`.
+
+
+
+## Version 1.7.4
+
+Released on - 06 Oct 2026
+
+#### What's New
+
+- Added Support Group name sync.
+- Added function to delete elements from Element IDs.
+- Beam Load sync now includes `bProj` and Load Group.
+- Material sync now includes TD Matlink sync.
+- Updated default unit logic.
+- Added `Model.sync`.
+- Added overall Time History (TH) functions.
+- Updated Temperature load for PSC beam.
+
+#### Fixes
+
+- Fixed Tapered Section auto generate.
+- Fixed Beam Stress diagram (`OPT_MAX_ALL` key).
+
+
+
 
 ## Version 1.7.3
 
