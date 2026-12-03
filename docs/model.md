@@ -85,7 +85,23 @@ Model.exportJSON('D:\\model.json')
 ```
 
 
+## <font style="font-size:0px">Model.</font>sendMCT
+Send MCT data (string) to MIDAS CIVIL NX.
 
+```py
+mctData = '''
+    *NODE    ; Nodes
+    ; iNO, X, Y, Z
+     1, 0, 0, 0
+     2, 0, 0, 1000
+     3, 1000, 0, 0
+     4, 1000, 0, 1000
+     5, 2000, 0, 0
+     6, 2000, 0, 1000
+'''
+
+Model.sendMCT(mctData)
+```
 
 
 
@@ -194,6 +210,11 @@ Clears all internal python data of the model, including nodes, elements, materia
 Model.clear()
 ```
 
+## <font style="font-size:0px">Model.</font>sync
+Clears all internal python data of the model and sync all data from CIVIL/GEN NX.
+```py
+Model.sync()
+```
 
 ## <font style="font-size:0px">Model.</font>analyse
 Checks whether a model has been analyzed. If not, saves it and then analysis.

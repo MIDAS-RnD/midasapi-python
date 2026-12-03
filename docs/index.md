@@ -9,6 +9,42 @@ Welcome to the `midas_civil` and `midas_gen` documentation.
 Python libraries provide a powerful and flexible interface for automating structural analysis workflows in MIDAS CIVIL NX and MIDAS GEN NX. Designed for engineers and developers, these libraries enable seamless interaction with modeling, loading, analysis, and results extraction features through Python scripts. By integrating automation into everyday engineering tasks, users can improve efficiency, reduce manual effort, and build customized solutions tailored to complex project requirements.
 
 
+## Python Web
+---
+Run Python with the `midas_civil` library directly in your browser, with no installation needed.    
+It's a quick way to explore the library, try the examples, or test small scripts.
+
+<style>
+  .py-web-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.75em 1.8em;
+    font-weight: 600;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    background: #0a0a0a;
+    border: 1px solid #2563eb;
+    border-radius: 999px;
+    transition: box-shadow 0.2s ease;
+  }
+
+  /* Hover: blue glow */
+  .py-web-btn:hover {
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
+  }
+
+  /* Keyboard focus */
+  .py-web-btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+  }
+</style>
+
+<a class="py-web-btn" href="Examples/python_web">
+  Open Python Web Environment <span aria-hidden="true">→</span>
+</a>
+
 ## Installation
 ---
 

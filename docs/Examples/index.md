@@ -127,4 +127,40 @@ These examples are meant to show the basic structure of a MIDAS Civil NX Python 
 </div>
 
 
+![WAITING](../assets/separator.png)
+
+## Basic Tutorials     
+
+Introductory tutorials covering fundamental concepts and core principles.      
+
+
+---
+
+<div class="grid">
+  <div class="grid-item">
+    <a href="basic_01">
+      <img src="../Examples/images/BASIC_01.png" alt="SIMPLE BEAM">
+      <div class="caption">SIMPLE BEAM</div>
+    </a>
+  </div>
+  <div class="grid-item">
+    <a href="basic_02">
+      <img src="../Examples/images/BASIC_02.png" alt="CANTILEVER BEAM">
+      <div class="caption">CANTILEVER BEAM</div>
+    </a>
+  </div>
+  <div class="grid-item">
+    <a href="basic_03">
+      <img src="../Examples/images/BASIC_03.png" alt="TRUSS">
+      <div class="caption">TRUSS</div>
+    </a>
+  </div>
+  <div class="grid-item">
+    <a href="basic_04">
+      <img src="../Examples/images/BASIC_04.png" alt="ARCH">
+      <div class="caption">ARCH</div>
+    </a>
+  </div>
+</div>
+
 ---

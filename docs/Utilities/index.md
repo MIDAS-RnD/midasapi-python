@@ -118,8 +118,59 @@ It provides an interpolated curve representation (e.g. cubic spline, Akima, Maki
 
 #### Object Functions
 
-`getPoint`: Returns (x,y) point at specific distance from start  
-`getSlope`: Returns slope(in radians) at specific distance from start  
+* `getPoint(distance)`: Returns (x,y,z) point at specific distance from start  
+* `getSlope(distance)`: Returns slope on X-Y plane (in radians) at specific distance from start   
+* `mesh(start_dist=0,end_dist=None,n_div=10,mat,sect,angle,group,id,bLocalAxis)`: Create beam elements with given segment from start and end distance of the alignment.    
+    &emsp;&emsp;&emsp;&emsp;
+    `start_dist` - Start location of beam elements (distance from start of alignment)     
+    &emsp;&emsp;&emsp;&emsp;
+    `end_dist` -  End location of beam elements (distance from start of alignment). If None is give, total length of the alignment is used.          
+    &emsp;&emsp;&emsp;&emsp;
+    `n_div` - Number of beam elemetns.     
+    &emsp;&emsp;&emsp;&emsp;
+    `mat,sect,angle,group,id,bLocalAxis` - Same as Beam.Pline     
+
+* `Offset(yEcc=0,zEcc=0,superElev=[0])` : Offset the alignment along local Y, local Z or apply super elevation to alignment.      
+Returns a new alignment object.    
+    &emsp;&emsp;&emsp;&emsp;
+    `yEcc` - Offset along Local-Y direction    
+    &emsp;&emsp;&emsp;&emsp;
+    `zEcc` -  Offset along Local-Z direction        
+    &emsp;&emsp;&emsp;&emsp;
+    `superElev` - Consider alignment superelevation for offset.     
+
+
+```py
+from midas_civil import *
+align_pts = [[0,0,0],[80,10,0],[140,-5,0]]
+
+center_alignment = utils.Alignment(align_pts)
+
+print(f"TOTAL LENGTH = {center_alignment.TOTALLENGTH:0.2f} m")
+
+
+loc_at_10 = center_alignment.getPoint(10)
+slope_at_10 = center_alignment.getSlope(10)
+
+print(f"LOCATION OF POINT @ 10 m from start = {loc_at_10}")
+print(f"SLOPE OF POINT (XY Plane) @ 10 m from start = {slope_at_10*180/3.14} deg")
+
+
+# Create beam elements from Alignment
+center_alignment.mesh(0,None,100)
+
+
+# Offset the aignment by 10m along local Y dir
+offset_alignment = center_alignment.Offset(10)
+
+# Create beam elements from Offseted Alignment
+offset_alignment.mesh(0,None,100)
+
+
+
+Model.create()
+
+```
 
 ### Alignment.transformPoint
 **`utils.Alignment.transformPoint(point, initial_align, final_align)`**  
@@ -241,7 +292,7 @@ The SoftSelection function finds all nodes within a specified radius from a give
 ```py
 from midas_civil import *
 
-MAPI_KEY("eyJ1ciI6InAuaGFyc2hAbWlkYXNpdC5jb20iLCJwZyI6ImNpdmlsIiwiY24iOiJMOGU0Q3B1M1NBIn0.5945a6d1c34ef0f9317fdc9b09517110a345286557457cf9d556415984ea74d8")
+MAPI_KEY("xxxxxxxxxxxxx")
 Model.clear()
 
 # Create baseline nodes for extrusion
@@ -263,4 +314,80 @@ for data in test:
 # Push the newly created nodes and elements to Civil NX
 Node.create()
 Element.create()
+```
+
+## CrossBeams
+
+**`utils.CrossBeams(strGroups,mat=1,sect=1,angle=0,group='')`**  
+The CrossBeams function create cross beam connecting nodes of a Longitudinal girder structure groups.
+
+
+#### Parameters
+* `strGroups`: List of Structure groups whose nodes are to be used(eg. ['SG1','SG2','SG3']) .   
+* `mat (default=1)`: Material ID of the Plate element  
+* `sect (default=1)`: Thickness ID of the Plate element  
+* `angle (default=0)`: Beta angle of the Plate element  
+* `group (default='')`: Structure group of the element and its nodes(can be str or list eg. 'SG' or ['SG1','SG2'])
+
+
+#### Examples
+
+![NODE GRID](Cross_Beam.png)
+
+```py
+from midas_civil import *
+
+align_pts = [[0,0,0],[80,10,0],[140,-5,0]]
+
+N_GIRDERS = 10
+SPACING_GIRDERS = 3
+
+for i in range(N_GIRDERS):
+    Element.Beam.PLine2(align_pts,20,2, group=f'G_{i+1}', yEcc=i*SPACING_GIRDERS)
+
+sgNames = [f'G_{i+1}' for i in range(N_GIRDERS)]
+utils.CrossBeams(sgNames,group='Cross Beams')
+
+Model.create()
+
+```
+
+
+## AlignLocalAxis
+
+**`utils.AlignLocalAxis(elementID,elmAxis:_localAxis="Local X",finalDir=(1,0,0))`**  
+Aligns the local axis of element along `finalDir` vector.
+
+
+#### Parameters 
+* `elementID (int)`: Element ID .         
+* `elmAxis (default=Local X)`: Element axis to be aligned - 'Local X','Local Y' or 'Local Z'.       
+* `finalDir (default=(1,0,0))`: Final direction of local axis.          
+
+
+#### Examples
+
+
+![NODE GRID](AlignLocalAxis.png)
+
+
+```py
+from midas_civil import *
+
+# Create plate elements with unaligned local axis or sync existing model data   
+mesh_points = [(0,0,0),(10,0,0),(10,10,0),(0,10,0)]
+
+Element.Plate.fromPoints(mesh_points,2,'Tri',group='RandomLocalMesh')
+
+Node.create()
+Element.create()
+
+
+# Aligning the Local-Y axis of plates along 45 deg to Global-X axis (1,1,0)
+
+for elmID in elemsInGroup('RandomLocalMesh'):
+    utils.AlignLocalAxis(elmID,'Local Y',(1,1,0))
+
+Element.create()        # Updates the element data
+
 ```

@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIDAS Python (Web)</title>
+  <link rel="icon" href="data:image/x-icon;base64,AAABAAEAICAAAAEAIACoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAACMuAAAjLgAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8TExP/eHh4/5mZmf+ampr/YWFh/wMDA/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AwMD/2FhYf+ampr/mZmZ/3h4eP8TExP/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v///////////+kpKT/BQUF/wAAAP8AAAD/AAAA/wICAv9BQUH/Q0ND/wMDA/8AAAD/AAAA/wAAAP8FBQX/pKSk////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////6SkpP8FBQX/AAAA/wAAAP8AAAD/TU1N/93d3f/f39//UFBQ/wEBAf8AAAD/AAAA/wUFBf+kpKT////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL////////////pKSk/wUFBf8AAAD/AgIC/0xMTP/d3d3////////////f39//T09P/wICAv8AAAD/BQUF/6SkpP///////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v///////////+kpKT/BQUF/wAAAP9NTU3/3d3d///////////////////////e3t7/UVFR/wAAAP8FBQX/pKSk////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////6SkpP8HBwf/TExM/9zc3P/////////////////////////////////e3t7/T09P/wcHB/+jo6P////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL////////////paWl/1NTU//d3d3////////////////////////////////////////////f39//VlZW/6Wlpf///////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v////////////c3Nz/3t7e///////////////////////////////////////////////////////g4OD/3d3d////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////////////////////////////////////9PT0//S0tL////////////////////////////////////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL///////////////////////////////////////IyMj/Nzc3/zU1Nf/Gxsb//////////////////////////////////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v/////////////////////////////////y8vL/zY2Nv8AAAD/AAAA/zMzM//IyMj/////////////////////////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////////////////////8jIyP83Nzf/AAAA/wAAAP8AAAD/AAAA/zQ0NP/Gxsb////////////////////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL///////////////////////Ly8v/Nzc3/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zQ0NP/IyMj//////////////////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v/////////////////ycnJ/zY2Nv8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zQ0NP/Gxsb/////////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/GBgY/5iYmP/CwsL/wcHB/6urq/84ODj/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zY2Nv+rq6v/wcHB/8LCwv+YmJj/GBgY/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8CAgL/Dw8P/xMTE/8TExP/DQ0N/wEBAf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AQEB/w0NDf8TExP/ExMT/w8PD/8CAgL/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- theme: blue, follows the system light/dark setting ---------- */
+    :root {
+      color-scheme: light dark;
+      --primary: #1a73e8; --primary-hover: #1557b0; --ring: rgba(26, 115, 232, 0.35);
+      --bg: #ffffff; --text: #1f2430; --sec-bg: #eef3fb; --card: #f7f9fd;
+      --border: rgba(31, 36, 48, 0.16); --muted: rgba(31, 36, 48, 0.62); --track: rgba(26, 115, 232, 0.18);
+      --info-bg: rgba(26, 115, 232, 0.1);   --info-fg: #0b4a9e;
+      --ok-bg: rgba(33, 195, 84, 0.12);     --ok-fg: #177233;
+      --err-bg: rgba(255, 43, 43, 0.09);    --err-fg: #8a2b33;
+      --warn-bg: rgba(255, 196, 0, 0.14);   --warn-fg: #7a5a00;
+      --err-strong: #d93025;
+      --hl-kw: #0033b3; --hl-str: #067d17; --hl-com: #8c8c8c; --hl-num: #1750eb; --hl-fn: #00627a;
+      --hl-lib: #8a2bb9; --hl-self: #94558d; --hl-dec: #9e880d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #4c94f0; --primary-hover: #74acf4; --ring: rgba(76, 148, 240, 0.4);
+        --bg: #0e1117; --text: #f2f4f8; --sec-bg: #1c2433; --card: #141a24;
+        --border: rgba(242, 244, 248, 0.16); --muted: rgba(242, 244, 248, 0.6); --track: rgba(76, 148, 240, 0.22);
+        --info-bg: rgba(76, 148, 240, 0.18);  --info-fg: #cfe2ff;
+        --ok-bg: rgba(61, 213, 109, 0.18);    --ok-fg: #dffde9;
+        --err-bg: rgba(255, 108, 108, 0.18);  --err-fg: #ffdede;
+        --warn-bg: rgba(255, 213, 79, 0.18);  --warn-fg: #fff3c4;
+        --err-strong: #ff6b6b;
+        --hl-kw: #569cd6; --hl-str: #ce9178; --hl-com: #6a9955; --hl-num: #b5cea8; --hl-fn: #dcdcaa;
+        --hl-lib: #4ec9b0; --hl-self: #9cdcfe; --hl-dec: #dcdcaa;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px; line-height: 1.45; color: var(--text); background: var(--bg);
+      -webkit-font-smoothing: antialiased; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    code, pre, .mono, textarea { font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .hidden { display: none !important; }
+
+    /* ---------- top bar ---------- */
+    .top { flex: none; height: 52px; padding: 0 10px; display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--border); }
+    .top .logo { width: 26px; height: 26px; border-radius: 6px; }
+    .top .title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .top .title-web { font-weight: 600; color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px;
+      font-size: 12px; background: var(--sec-bg); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+    .pill.loading .dot { background: transparent; width: 10px; height: 10px; border: 2px solid var(--track);
+      border-top-color: var(--primary); animation: spin 0.9s linear infinite; }
+    .pill.ready { color: var(--ok-fg); background: var(--ok-bg); } .pill.ready .dot { background: #21c354; }
+    .pill.error { color: var(--err-fg); background: var(--err-bg); } .pill.error .dot { background: var(--err-strong); }
+    .grow { flex: 1; min-width: 0; }
+
+    /* ---------- buttons ---------- */
+    .btn-primary { flex: none; height: 36px; padding: 0 16px 0 12px; border-radius: 6px; border: 1px solid var(--primary);
+      background: var(--primary); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+    .btn-primary:disabled { opacity: 0.7; cursor: progress; }
+    .btn-primary.queued, .btn-primary.queued:hover:not(:disabled) { background: var(--sec-bg); border-color: var(--primary); color: var(--primary); cursor: progress; }
+    .btn-primary .play { width: 14px; height: 14px; flex: none; }
+    .btn-primary .busy { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff; animation: spin 0.9s linear infinite; flex: none; }
+    .btn-primary.queued .busy { border-color: var(--track); border-top-color: var(--primary); }
+    .btn-primary kbd { font-family: inherit; font-size: 11px; font-weight: 600; opacity: 0.75; padding: 1px 5px;
+      border-radius: 4px; background: rgba(255,255,255,0.18); }
+    .btn-primary.queued kbd { background: var(--track); }
+    .btn-ghost { height: 26px; padding: 0 8px; border-radius: 5px; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-ghost:hover { color: var(--text); background: var(--sec-bg); }
+    .btn-ghost svg { width: 13px; height: 13px; }
+
+    /* ---------- workspace: editor | splitter | preview ---------- */
+    .work { flex: 1; min-height: 0; padding: 8px; display: grid; grid-template-columns: var(--left, 46%) 8px minmax(0, 1fr); }
+    .col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+    .card { min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; background: var(--bg); }
+    .card-head { flex: none; height: 34px; padding: 0 6px 0 10px; display: flex; align-items: center; gap: 6px;
+      border-bottom: 1px solid var(--border); background: var(--card); font-size: 12px; }
+    .card-head .name { font-weight: 700; letter-spacing: 0.02em; }
+    .card-head { height: 40px; }
+    .editor-card { container-type: inline-size; }
+    @container (max-width: 600px) { .editor-card #run-kbd, .editor-card #cursor-pos { display: none; } }
+    @container (max-width: 480px) { .editor-card .btn-ghost .gl { display: none; } }
+    .btn-run { height: 30px; padding: 0 12px 0 10px; font-size: 13px; gap: 7px; margin-left: 4px; }
+    .btn-run .play, .btn-run .busy { width: 12px; height: 12px; }
+    .card-head .meta { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vsplit { cursor: col-resize; display: flex; align-items: center; justify-content: center; touch-action: none; }
+    .hsplit { flex: none; height: 8px; cursor: row-resize; display: flex; align-items: center; justify-content: center; touch-action: none; }
+    .vsplit::after { content: ""; width: 2px; height: 32px; border-radius: 2px; background: var(--border); }
+    .hsplit::after { content: ""; height: 2px; width: 32px; border-radius: 2px; background: var(--border); }
+    .vsplit:hover::after, .hsplit:hover::after, .dragging::after { background: var(--primary); }
+
+    /* ---------- code editor: line gutter + textarea ---------- */
+    .editor-card { flex: 1; }
+    .editor { position: relative; flex: 1; min-height: 0; display: flex; font-size: 13px; line-height: 20px; }
+    .gutter { flex: none; min-width: 46px; overflow: hidden; background: var(--card); border-right: 1px solid var(--border);
+      color: var(--muted); text-align: right; user-select: none; }
+    .gutter-inner { padding: 10px 8px 200px 6px; }
+    .gutter-inner div { height: 20px; }
+    .gutter-inner .err { color: var(--err-strong); font-weight: 600; }
+    .code-wrap { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+    /* syntax highlighting: a coloured <pre> under a textarea whose own text is transparent */
+    #hl, #code { font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: normal; font-variant-ligatures: none;
+      tab-size: 4; -moz-tab-size: 4; white-space: pre; }
+    #hl { position: absolute; left: 0; top: 0; min-width: 100%; margin: 0; padding: 10px 12px; color: var(--text);
+      pointer-events: none; will-change: transform; }
+    .t-kw, .t-const { color: var(--hl-kw); } .t-str { color: var(--hl-str); } .t-com { color: var(--hl-com); }
+    .t-num { color: var(--hl-num); } .t-call, .t-bi, .t-fn-def { color: var(--hl-fn); }
+    .t-cls-def, .t-lib { color: var(--hl-lib); } .t-self { color: var(--hl-self); } .t-dec { color: var(--hl-dec); }
+    .err-band { position: absolute; left: 0; right: 0; height: 20px; background: var(--err-bg);
+      border-left: 3px solid var(--err-strong); pointer-events: none; }
+    #code { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; resize: none; border: 0; outline: none;
+      background: transparent; color: transparent; -webkit-text-fill-color: transparent; padding: 10px 12px;
+      overflow: auto; caret-color: var(--text); }
+    #code.plain { color: var(--text); -webkit-text-fill-color: var(--text); }   /* very large files: no highlighting */
+    #code::selection { background: var(--ring); }
+
+    /* ---------- output console ---------- */
+    .console-card { flex: none; height: var(--con, 170px); }
+    #console { flex: 1; min-height: 0; margin: 0; padding: 8px 10px; overflow: auto; font-size: 12.5px; line-height: 18px;
+      white-space: pre-wrap; word-break: break-word; }
+    #console .meta { color: var(--muted); }
+    #console .err { color: var(--err-strong); }
+    #console .warn { display: block; margin: 4px 0; padding: 6px 8px; border-radius: 6px; background: var(--warn-bg);
+      color: var(--warn-fg); font-family: "Source Sans 3", system-ui, sans-serif; font-size: 13px; white-space: normal; }
+    #console .ok { color: var(--ok-fg); }
+
+    /* ---------- preview ---------- */
+    .preview-card { flex: 1; }
+    .toggles { display: flex; gap: 2px; flex-wrap: nowrap; }
+    .tog { height: 24px; padding: 0 7px; border-radius: 12px; border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font: inherit; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .preview-card { container-type: inline-size; }
+    .preview-card .card-head { position: relative; z-index: 5; overflow: visible; }
+    .lblsize { position: relative; flex: none; }
+    .pop { position: absolute; right: 0; top: 32px; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+      white-space: nowrap; font-size: 12px; color: var(--muted); }
+    .pop input[type=range] { width: 140px; accent-color: var(--primary); cursor: pointer; }
+    .pop .mono { min-width: 74px; text-align: right; color: var(--text); font-size: 12px; }
+    #lbl-btn[aria-expanded="true"] { color: var(--text); border-color: var(--primary); }
+    @container (max-width: 900px) { .tog span { display: none; } .tog { padding: 0 8px; } }
+    .tog[aria-pressed="true"] { color: var(--text); border-color: transparent; background: var(--sec-bg); }
+    .tog[aria-pressed="false"] svg { opacity: 0.35; }
+    .badge { height: 22px; padding: 0 8px; border-radius: 11px; font-size: 11.5px; display: inline-flex; align-items: center;
+      background: var(--err-bg); color: var(--err-fg); white-space: nowrap; cursor: pointer; border: 0; font-family: inherit; }
+    .stage { position: relative; flex: 1; min-height: 0; }
+    #plot { position: absolute; inset: 0; }
+    .panel { position: absolute; inset: 0; padding: 16px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 10px; text-align: center; overflow: auto; }
+    .panel-title { font-size: 16px; font-weight: 600; }
+    .caption { font-size: 12px; color: var(--muted); }
+    .progress { width: min(340px, 100%); height: 6px; border-radius: 6px; background: var(--sec-bg); overflow: hidden; }
+    .progress-fill { width: 0; height: 100%; border-radius: 6px; background: var(--primary); transition: width 0.3s ease; }
+    .panel.failed .progress-fill { background: var(--muted); }
+    .steps { list-style: none; margin: 2px 0 0; padding: 0; text-align: left; font-size: 13px; display: grid; gap: 5px; }
+    .steps li { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .steps li.active, .steps li.done { color: var(--text); }
+    .steps li.error { color: var(--err-fg); }
+    .steps .detail { color: var(--muted); }
+    .steps .ico { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 9px; line-height: 1; }
+    .steps li.active .ico { border-color: var(--sec-bg); border-top-color: var(--primary); animation: spin 0.9s linear infinite; }
+    .steps li.done .ico { border-color: var(--primary); background: var(--primary); }
+    .steps li.done .ico::after { content: "✓"; color: #fff; font-weight: 700; }
+    .steps li.error .ico { border-color: var(--err-strong); background: var(--err-strong); }
+    .steps li.error .ico::after { content: "✕"; color: #fff; font-weight: 700; }
+    pre.code { margin: 0; padding: 8px 10px; border-radius: 6px; background: var(--sec-bg); font-size: 12px; text-align: left;
+      white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow: auto; width: min(520px, 100%); }
+    .empty-ico { width: 44px; height: 44px; color: var(--muted); }
+
+    /* ---------- splash ---------- */
+    #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 18px; background: #ffffff; color: #1f2430; transition: opacity 0.5s ease; }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    .splash-logo { width: 64px; height: 64px; border-radius: 12px; animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .splash-title { font-size: 18px; font-weight: 650; }
+    .bar { width: 200px; height: 4px; border-radius: 4px; background: rgba(0,0,0,0.08); overflow: hidden; }
+    .bar::before { content: ""; display: block; width: 40%; height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, #1a73e8, #7fb2f5); animation: slide 1.3s ease-in-out infinite; }
+    @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 760px) {
+      body { overflow: auto; height: auto; }
+      .work { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 8px; }
+      .vsplit { display: none; }
+      .editor-card { height: 380px; flex: none; }
+      .preview-card { height: 420px; flex: none; }
+      .toggles .tog span { display: none; }
+      .top .title { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img class="splash-logo" alt="M" src="data:image/x-icon;base64,AAABAAEAICAAAAEAIACoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAACMuAAAjLgAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8TExP/eHh4/5mZmf+ampr/YWFh/wMDA/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AwMD/2FhYf+ampr/mZmZ/3h4eP8TExP/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v///////////+kpKT/BQUF/wAAAP8AAAD/AAAA/wICAv9BQUH/Q0ND/wMDA/8AAAD/AAAA/wAAAP8FBQX/pKSk////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////6SkpP8FBQX/AAAA/wAAAP8AAAD/TU1N/93d3f/f39//UFBQ/wEBAf8AAAD/AAAA/wUFBf+kpKT////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL////////////pKSk/wUFBf8AAAD/AgIC/0xMTP/d3d3////////////f39//T09P/wICAv8AAAD/BQUF/6SkpP///////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v///////////+kpKT/BQUF/wAAAP9NTU3/3d3d///////////////////////e3t7/UVFR/wAAAP8FBQX/pKSk////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////6SkpP8HBwf/TExM/9zc3P/////////////////////////////////e3t7/T09P/wcHB/+jo6P////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL////////////paWl/1NTU//d3d3////////////////////////////////////////////f39//VlZW/6Wlpf///////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v////////////c3Nz/3t7e///////////////////////////////////////////////////////g4OD/3d3d////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////////////////////////////////////9PT0//S0tL////////////////////////////////////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL///////////////////////////////////////IyMj/Nzc3/zU1Nf/Gxsb//////////////////////////////////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v/////////////////////////////////y8vL/zY2Nv8AAAD/AAAA/zMzM//IyMj/////////////////////////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////////////////////8jIyP83Nzf/AAAA/wAAAP8AAAD/AAAA/zQ0NP/Gxsb////////////////////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL///////////////////////Ly8v/Nzc3/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zQ0NP/IyMj//////////////////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v/////////////////ycnJ/zY2Nv8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zQ0NP/Gxsb/////////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/GBgY/5iYmP/CwsL/wcHB/6urq/84ODj/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zY2Nv+rq6v/wcHB/8LCwv+YmJj/GBgY/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8CAgL/Dw8P/xMTE/8TExP/DQ0N/wEBAf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AQEB/w0NDf8TExP/ExMT/w8PD/8CAgL/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" />
+    <div class="splash-title">Starting MIDAS Python (Web)…</div>
+    <div class="bar"></div>
+  </div>
+
+  <!-- ============ top bar: title, library status, Run ============ -->
+  <header class="top">
+    <img class="logo" alt="" src="data:image/x-icon;base64,AAABAAEAICAAAAEAIACoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAACMuAAAjLgAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8TExP/eHh4/5mZmf+ampr/YWFh/wMDA/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AwMD/2FhYf+ampr/mZmZ/3h4eP8TExP/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v///////////+kpKT/BQUF/wAAAP8AAAD/AAAA/wICAv9BQUH/Q0ND/wMDA/8AAAD/AAAA/wAAAP8FBQX/pKSk////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////6SkpP8FBQX/AAAA/wAAAP8AAAD/TU1N/93d3f/f39//UFBQ/wEBAf8AAAD/AAAA/wUFBf+kpKT////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL////////////pKSk/wUFBf8AAAD/AgIC/0xMTP/d3d3////////////f39//T09P/wICAv8AAAD/BQUF/6SkpP///////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v///////////+kpKT/BQUF/wAAAP9NTU3/3d3d///////////////////////e3t7/UVFR/wAAAP8FBQX/pKSk////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////6SkpP8HBwf/TExM/9zc3P/////////////////////////////////e3t7/T09P/wcHB/+jo6P////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL////////////paWl/1NTU//d3d3////////////////////////////////////////////f39//VlZW/6Wlpf///////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v////////////c3Nz/3t7e///////////////////////////////////////////////////////g4OD/3d3d////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////////////////////////////////////9PT0//S0tL////////////////////////////////////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL///////////////////////////////////////IyMj/Nzc3/zU1Nf/Gxsb//////////////////////////////////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v/////////////////////////////////y8vL/zY2Nv8AAAD/AAAA/zMzM//IyMj/////////////////////////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ICAg/8vLy////////////////////////////8jIyP83Nzf/AAAA/wAAAP8AAAD/AAAA/zQ0NP/Gxsb////////////////////////////Ly8v/ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8gICD/y8vL///////////////////////Ly8v/Nzc3/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zQ0NP/IyMj//////////////////////8vLy/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yAgIP/Ly8v/////////////////ycnJ/zY2Nv8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zQ0NP/Gxsb/////////////////y8vL/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/GBgY/5iYmP/CwsL/wcHB/6urq/84ODj/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zY2Nv+rq6v/wcHB/8LCwv+YmJj/GBgY/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8CAgL/Dw8P/xMTE/8TExP/DQ0N/wEBAf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AQEB/w0NDf8TExP/ExMT/w8PD/8CAgL/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" />
+    <div class="title">MIDAS Python <span class="title-web">(Web)</span></div>
+    <div class="pill loading" id="status" title="Library status"><span class="dot"></span><span id="status-text">Loading Python…</span></div>
+    <div class="grow"></div>
+  </header>
+
+  <main class="work" id="work">
+    <!-- ============ left: code editor + output ============ -->
+    <section class="col" id="left">
+      <div class="card editor-card">
+        <div class="card-head">
+          <span class="name mono">main.py</span>
+          <span class="meta" id="cursor-pos"></span>
+          <div class="grow"></div>
+          <button class="btn-ghost" id="btn-open" type="button" title="Open a .py file">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4.5V13h12V6H8L6.5 4.5z"/></svg><span class="gl">Open</span></button>
+          <button class="btn-ghost" id="btn-save" type="button" title="Download the code as a .py file">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m-3.5-3L8 10.5 11.5 7M3 13.5h10"/></svg><span class="gl">Download</span></button>
+          <button class="btn-ghost" id="btn-example" type="button" title="Replace the code with the example">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v2.8h2.8"/></svg><span class="gl">Example</span></button>
+          <button class="btn-primary btn-run" id="run" type="button" title="Run python code (Ctrl+Enter)">
+            <svg class="play" id="run-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.6.6 0 0 0 .9.5l9.3-5.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>
+            <span class="busy hidden" id="run-busy" aria-hidden="true"></span>
+            <span id="run-label">Run python code</span>
+            <kbd id="run-kbd">Ctrl ↵</kbd>
+          </button>
+          <input type="file" id="file-in" accept=".py,.txt,text/x-python,text/plain" class="hidden" />
+        </div>
+        <div class="editor">
+          <div class="gutter" id="gutter"><div class="gutter-inner" id="gutter-inner"></div></div>
+          <div class="code-wrap">
+            <pre id="hl" aria-hidden="true"></pre>
+            <div class="err-band hidden" id="err-band"></div>
+            <textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+              wrap="off" aria-label="Python code"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="hsplit" id="hsplit" role="separator" aria-orientation="horizontal" title="Drag to resize"></div>
+      <div class="card console-card">
+        <div class="card-head">
+          <span class="name">Output</span>
+          <span class="meta" id="run-meta"></span>
+          <div class="grow"></div>
+          <button class="btn-ghost" id="btn-clear" type="button" title="Clear the output">Clear</button>
+        </div>
+        <pre id="console" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <div class="vsplit" id="vsplit" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
+
+    <!-- ============ right: 3D preview ============ -->
+    <section class="col">
+      <div class="card preview-card">
+        <div class="card-head">
+          <span class="name">Preview</span>
+          <span class="meta" id="model-meta"></span>
+          <button class="badge hidden" id="err-badge" type="button" title="Go to the error line"></button>
+          <div class="grow"></div>
+          <div class="toggles" id="toggles" role="group" aria-label="Display"></div>
+          <div class="lblsize">
+            <button type="button" class="tog" id="lbl-btn" aria-expanded="false" aria-controls="lbl-pop" title="ID label size">
+              <svg viewBox="0 0 14 10" width="13" height="9" aria-hidden="true"><text x="0" y="9" font-size="8" font-weight="700" fill="currentColor">A</text><text x="6" y="9" font-size="11" font-weight="700" fill="currentColor">A</text></svg><span>Label size</span></button>
+            <div class="pop hidden" id="lbl-pop" role="dialog" aria-label="ID label size">
+              <label for="lbl-range">ID label size</label>
+              <input type="range" id="lbl-range" min="0.5" max="3" step="0.25" value="1" />
+              <span class="mono" id="lbl-val">1×</span>
+            </div>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div id="loader" class="panel">
+            <div class="panel-title" id="loader-title">Loading the model engine…</div>
+            <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="caption mono" id="loader-pct">0%</div>
+            <ul class="steps" id="steps"></ul>
+            <div class="caption" id="loader-hint">You can write code on the left while this loads. Run will start as soon as it's ready.</div>
+            <div id="load-errors" class="hidden"></div>
+          </div>
+          <div id="empty" class="panel hidden">
+            <svg class="empty-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+            <div class="panel-title" id="empty-title">Nothing to show yet</div>
+            <div class="caption" id="empty-text">Write a script on the left and press Run.</div>
+          </div>
+          <div id="plot" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Python side: runs the editor code with the midas library (via Pyodide) and returns the geometry -->
+<script type="text/python" id="glue">
+import io, json as _json, re, sys, time, traceback, linecache, importlib
+
+_ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+
+
+class _Resp:
+    def __init__(self, status, text):
+        self.status_code, self.text = status, text
+
+    def json(self):
+        try:
+            return _json.loads(self.text) if self.text else {}
+        except ValueError:
+            return {}
+
+
+class _BrowserSession:
+    """Stand-in for `requests` / requests.Session: sends with the browser's XMLHttpRequest,
+    so MAPI_KEY(...), Model.create(), MidasAPI(...) in the editor talk to the NX program."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.last_status, self.network_errors, self.sent, self.placeholder = None, [], 0, False
+
+    def _send(self, method, url, headers=None, body=None):
+        if PLACEHOLDER_KEY in (headers or {}).values():
+            # the starter's key was never replaced: don't send, finish the run as NX.OFFLINE
+            self.placeholder = True
+            _offline_now()
+            return _Resp(200, "{}")
+        from js import XMLHttpRequest
+        self.sent += 1
+        xhr = XMLHttpRequest.new()
+        try:
+            xhr.open(method, url, False)                      # synchronous, as requests is
+            for k, v in (headers or {}).items():
+                xhr.setRequestHeader(k, v)
+            xhr.send(_json.dumps(body) if body is not None else None)
+            status, text = int(xhr.status), str(xhr.responseText or "")
+        except Exception as exc:                              # noqa: BLE001  (CORS / offline)
+            self.network_errors.append(f"{method} {url}: {exc}")
+            status, text = 0, ""
+        self.last_status = status
+        return _Resp(status, text)
+
+    def get(self, url=None, headers=None, **kw):    return self._send("GET", url, headers)
+    def delete(self, url=None, headers=None, **kw): return self._send("DELETE", url, headers)
+    def put(self, url=None, headers=None, json=None, **kw):  return self._send("PUT", url, headers, json)
+    def post(self, url=None, headers=None, json=None, **kw): return self._send("POST", url, headers, json)
+
+
+PLACEHOLDER_KEY = "your-mapi-key"
+_session = _BrowserSession()
+_prepared = set()
+_nx_defaults = {}          # pkg -> NX settings at import, restored before every run
+_NX_FLAGS = ("OFFLINE", "SEND_IN_CHUNKS", "SYS_EXIT_ON_ERROR", "SHOW_OUPTUT_IN_TERMINAL", "SAVE_DEBUG_LOG",
+             "debug_request", "debug_requestJSON", "debug_response", "dispWarning", "user_print",
+             "onlyNode", "autoTaperGroup", "visualiser", "version_check")
+_current = {"pkg": None}
+
+
+def _nx(pkg):
+    return getattr(sys.modules.get(pkg + "._mapi"), "NX", None)
+
+
+def _offline_now():
+    nx = _nx(_current["pkg"])
+    if nx is not None:
+        nx.OFFLINE = True
+
+
+def _noview(*a, **k):
+    print("(goFigure / visualise skipped: the preview on the right updates after every run)")
+
+
+def prepare(pkg):
+    """Import the library once, route its HTTP through the browser, stub the desktop viewers."""
+    mod = importlib.import_module(pkg)
+    if pkg not in _prepared:
+        mapi = importlib.import_module(pkg + "._mapi")
+        if hasattr(mapi, "_sumit_req"):        # midas-civil keeps a requests.Session here
+            mapi._sumit_req = _session
+        mapi.requests = _session               # midas-gen calls requests.get/post/... directly
+        for name in ("goFigure", "visualise"):
+            if hasattr(mod.Model, name):
+                setattr(mod.Model, name, staticmethod(_noview))
+        nx = getattr(mapi, "NX", None)
+        _nx_defaults[pkg] = {k: getattr(nx, k) for k in _NX_FLAGS if nx is not None and hasattr(nx, k)}
+        _prepared.add(pkg)
+    return mod
+
+
+def warm(pkg):
+    """Import quietly (the library prints a banner on import)."""
+    old = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = io.StringIO()
+    try:
+        prepare(pkg)
+    finally:
+        sys.stdout, sys.stderr = old
+
+
+def _ids(v):
+    return [int(x) for x in v] if isinstance(v, (list, tuple, set)) else [int(v)]
+
+
+def _geom(mod):
+    def g(f):
+        try:
+            return f()
+        except Exception:                      # noqa: BLE001
+            return []
+    Node, Element, B = mod.Node, mod.Element, mod.Boundary
+    return {
+        "nodes": g(lambda: [[n.ID, n.X, n.Y, n.Z] for n in Node.nodes]),
+        "elements": g(lambda: [[e.ID, list(e.NODE), getattr(e, "SECT", 0), _center(e)] for e in Element.elements]),
+        "supports": g(lambda: [i for s in B.Support.sups for i in _ids(s.NODE)]),
+        "springs": g(lambda: [i for s in B.PointSpring.springs for i in _ids(s.NODE)]),
+        "elinks": g(lambda: [[l.I_NODE, l.J_NODE] for l in B.ElasticLink.links]),
+        "rlinks": g(lambda: [[l.M_NODE, _ids(l.S_NODE)] for l in B.RigidLink.links]),
+    }
+
+
+def _center(e):
+    """Element.CENTER as [x, y, z] (label position for element IDs); None if unavailable."""
+    try:
+        c = e.CENTER
+        return [float(c[0]), float(c[1]), float(c[2])]
+    except Exception:                          # noqa: BLE001
+        return None
+
+
+def _jd(o):
+    return o.item() if hasattr(o, "item") else str(o)
+
+
+def run_user(code, pkg):
+    """Run the editor's code as a fresh script; return output, error and the model geometry."""
+    mod = prepare(pkg)
+    _current["pkg"] = pkg
+    _session.reset()
+    nx = _nx(pkg)
+    for k, v in _nx_defaults.get(pkg, {}).items():   # NX.OFFLINE etc. are set by this run's code only
+        setattr(nx, k, v)
+    try:
+        mod.Model.clear()                      # every run starts from an empty model
+    except Exception:                          # noqa: BLE001
+        pass
+    mapi = sys.modules.get(pkg + "._mapi")
+    try:
+        mapi.MAPI_KEY.count = 1                # redo the connection check if the script sends
+    except Exception:                          # noqa: BLE001
+        pass
+
+    linecache.cache["<editor>"] = (len(code), None, code.splitlines(True), "<editor>")
+    ns = {"__name__": "__main__", "__file__": "main.py"}
+    exec("from %s import *" % pkg, ns)
+
+    buf = io.StringIO()
+    old = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    err, line, exited = "", None, False
+    t0 = time.perf_counter()
+    try:
+        exec(compile(code, "<editor>", "exec"), ns)
+    except SyntaxError as e:
+        if e.filename == "<editor>":
+            line = e.lineno
+        err = "".join(traceback.format_exception_only(type(e), e))
+    except BaseException as e:                 # noqa: BLE001  (incl. SystemExit from the library)
+        exited = isinstance(e, SystemExit)
+        frames = traceback.extract_tb(e.__traceback__)
+        start = next((i for i, f in enumerate(frames) if f.filename == "<editor>"), 0)
+        frames = frames[start:]
+        mine = [f for f in frames if f.filename == "<editor>"]
+        if mine:
+            line = mine[-1].lineno
+        err = ("Traceback (most recent call last):\n" + "".join(traceback.format_list(frames))
+               + "".join(traceback.format_exception_only(type(e), e)))
+    finally:
+        sys.stdout, sys.stderr = old
+    dt = time.perf_counter() - t0
+
+    out = _ANSI.sub("", buf.getvalue())
+    return _json.dumps({
+        "ok": not err, "out": out[-20000:], "truncated": len(out) > 20000,
+        "error": err.replace('File "<editor>"', 'File "main.py"'), "line": line, "exited": exited,
+        "time": dt, "geom": _geom(mod),
+        "net_errors": _session.network_errors, "last_status": _session.last_status, "requests": _session.sent,
+        "placeholder": _session.placeholder, "offline": bool(getattr(nx, "OFFLINE", False)),
+    }, default=_jd)
+
+
+def lib_names(pkg):
+    """Public classes/functions of the midas package, for the editor's syntax highlighting."""
+    mod = importlib.import_module(pkg)
+    out = []
+    for n in dir(mod):
+        if n.startswith("_"):
+            continue
+        o = getattr(mod, n, None)
+        if getattr(o, "__module__", "") and str(getattr(o, "__module__", "")).startswith(pkg):
+            out.append(n)
+    return _json.dumps(out)
+
+</script>
+
+  <script>
+// ==FIGURE START==
+// ---- Plotly figure, matching the midas library's Model.goFigure(bNodeID=False, bElementID=False,
+//      bSupport, bPointSpring, bElink, bRigidLink) — the four display flags come from `show` ----
+function bridgeFigure(m, show) {
+  show = Object.assign({ support: true, spring: true, elink: true, rlink: true }, show || {});
+  const byId = new Map(m.nodes.map((n) => [n.ID, n]));
+  const X = m.nodes.map((n) => n.X), Y = m.nodes.map((n) => n.Y), Z = m.nodes.map((n) => n.Z);
+  const min = (a) => a.reduce((p, q) => Math.min(p, q)), max = (a) => a.reduce((p, q) => Math.max(p, q));
+  const x1 = min(X) - 1, x2 = max(X) + 1, y1 = min(Y) - 1, y2 = max(Y) + 1, z1 = min(Z) - 0.001, z2 = max(Z);
+  const minDim = Math.min(x2 - x1, y2 - y1);
+  const nLineX = Math.trunc(((x2 - x1) / minDim) * 10), nLineY = Math.trunc(((y2 - y1) / minDim) * 10);
+  const lin = (a, b, n) => Array.from({ length: n }, (_, i) => (n === 1 ? a : a + (b - a) * i / (n - 1)));
+  const gx = [], gy = [], gz = [];
+  for (const x of lin(x1, x2, nLineX)) { gx.push(x, x, null); gy.push(y1, y2, null); gz.push(z1, z1, null); }
+  for (const y of lin(y1, y2, nLineY)) { gx.push(x1, x2, null); gy.push(y, y, null); gz.push(z1, z1, null); }
+
+  const traces = [
+    { type: "scatter3d", mode: "lines", x: gx, y: gy, z: gz, line: { color: "lightgray", width: 2 }, hoverinfo: "skip", showlegend: false },
+    { type: "scatter3d", mode: "markers", x: [x1, x1, x1, x1, x2, x2, x2, x2], y: [y1, y2, y1, y2, y1, y2, y1, y2],
+      z: [z1, z1, z2, z2, z1, z1, z2, z2], hoverinfo: "skip", marker: { size: 0, opacity: 0, color: "blue" } },
+  ];
+  const COL = { 1: "#0BAEEE", 2: "#3D5AFF", 3: "#8344F8", 4: "#D858FF", 5: "#3FBE50", 6: "#CC4848" };
+  const bySect = new Map();
+  const edgesOf = (n) => {               // edges drawn for an element with n nodes
+    if (n === 2) return [[0, 1]];
+    if (n === 3 || n === 4) return Array.from({ length: n }, (_, i) => [i, (i + 1) % n]);
+    if (n === 6) return [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]];
+    if (n === 8) return [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    return Array.from({ length: n - 1 }, (_, i) => [i, i + 1]);
+  };
+  for (const e of m.elements) {
+    if (!bySect.has(e.SECT)) bySect.set(e.SECT, { x: [], y: [], z: [] });
+    const t = bySect.get(e.SECT);
+    for (const [i, j] of edgesOf(e.NODE.length)) {
+      const a = byId.get(e.NODE[i]), b = byId.get(e.NODE[j]);
+      if (!a || !b) continue;
+      t.x.push(a.X, b.X, null); t.y.push(a.Y, b.Y, null); t.z.push(a.Z, b.Z, null);
+    }
+  }
+  for (const [sect, t] of bySect) {
+    traces.push({ type: "scatter3d", mode: "lines", ...t, line: { color: COL[sect % 7] || "red", width: 4 }, hoverinfo: "skip", showlegend: false });
+  }
+  traces.push({ type: "scatter3d", mode: "markers", x: X, y: Y, z: Z, hoverinfo: "skip",
+    marker: { size: 4, opacity: 1, color: "#1296e2", symbol: "circle" } });
+
+  // helpers: markers at a list of node IDs, and line segments between node-ID pairs
+  const pts = (ids) => { const n = ids.map((id) => byId.get(id)).filter(Boolean);
+    return { x: n.map((p) => p.X), y: n.map((p) => p.Y), z: n.map((p) => p.Z) }; };
+  const segs = (pairs) => { const x = [], y = [], z = [];
+    for (const [i, j] of pairs) { const a = byId.get(i), b = byId.get(j);
+      if (a && b) { x.push(a.X, b.X, null); y.push(a.Y, b.Y, null); z.push(a.Z, b.Z, null); } }
+    return { x, y, z }; };
+
+  if (show.support && m.supports.length)       // Boundary.Support — green diamonds
+    traces.push({ type: "scatter3d", mode: "markers", ...pts(m.supports.map((s) => s.node)), hoverinfo: "skip",
+      marker: { size: 5, opacity: 1, color: "#87ce03", symbol: "diamond" } });
+  if (show.spring && (m.springs || []).length)  // Boundary.PointSpring — magenta circles
+    traces.push({ type: "scatter3d", mode: "markers", ...pts(m.springs), hoverinfo: "skip",
+      marker: { size: 5, opacity: 1, color: "#e21284", symbol: "circle" } });
+  if (show.elink && (m.elinks || []).length)    // Boundary.ElasticLink — red long-dash I→J
+    traces.push({ type: "scatter3d", mode: "lines", ...segs(m.elinks), hoverinfo: "skip", showlegend: false,
+      line: { color: "#ff7272", width: 4, dash: "longdash" } });
+  if (show.rlink && (m.rlinks || []).length)    // Boundary.RigidLink — green dots master→each slave
+    traces.push({ type: "scatter3d", mode: "lines", hoverinfo: "skip", showlegend: false,
+      ...segs(m.rlinks.flatMap(([mst, slaves]) => slaves.map((s) => [mst, s]))),
+      line: { color: "#03e428", width: 4, dash: "dot" } });
+
+  const layout = {
+    margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false, height: 450,
+    paper_bgcolor: "rgba(0,0,0,0)",
+    scene: { aspectmode: "data", xaxis: { visible: false }, yaxis: { visible: false }, zaxis: { visible: false },
+      camera: { projection: { type: "orthographic" }, eye: { x: -1.5, y: -1.5, z: 1.25 } } },
+  };
+  return { traces, layout };
+}
+// ==FIGURE END==
+  </script>
+
+  <script>
+  (function () {
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const store = {                      // localStorage can be unavailable (privacy mode, some file:// setups)
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+    };
+    const STARTER = "from midas_civil import *\n\n# ----  Preview only, without sending to CIVIL NX ------\n# Click on Run Python code button or Press Ctrl+Enter to run the code\n# To send the data to MIDAS CIVIL NX, \n# 1 .  Comment NX.OFFLINE = True\n# 2 .  Uncomment MAPI_KEY , MAPI_BASEURL.autoURL()\n    \nNX.OFFLINE = True\n\n# MAPI_KEY(\"your-mapi-key\")\n# MAPI_BASEURL.autoURL()\n\n\n# ---- Parameters: edit and press Run (or Ctrl+Enter) ----\nspan    = 10.0   # bay width (m)\nheight  = 4.0    # storey height (m)\nn_bays  = 3\nn_floor = 2\n\n# ---- Material & Sections ----\nMaterial.CONC.User('C30', 3.0e7, 0.2, 25, 1e-5)\nSection.DBUSER('Column', 'SB', [0.5, 0.5])\nSection.DBUSER('Beam',   'SB', [0.6, 0.4])\n\n# ---- Nodes ----\nfor f in range(n_floor + 1):\n    for b in range(n_bays + 1):\n        Node(b * span, 0, f * height)\n\n# ---- Columns and Beams ----\nfor f in range(n_floor):\n    for b in range(n_bays + 1):\n        i = f * (n_bays + 1) + b + 1\n        Element.Beam(i, i + n_bays + 1, 1, 1)\nfor f in range(1, n_floor + 1):\n    for b in range(n_bays):\n        i = f * (n_bays + 1) + b + 1\n        Element.Beam(i, i + 1, 1, 2)\n\n# ---- Fixed supports at the base ----\nfor b in range(n_bays + 1):\n    Boundary.Support(b + 1, 'fix')\n\nprint(\"-----------------------------------------------------------\")\nprint(f\"{len(Node.nodes)} nodes, {len(Element.elements)} elements\")\nprint(\"-----------------------------------------------------------\")\nprint()\n\nModel.create()\n";
+    const LS_CODE = "midas-py-playground:code:v3", LS_LAYOUT = "midas-py-playground:layout";
+
+    // ---------------- libraries: Pyodide + the midas package that the code imports ----------------
+    const PLOTLY_SRCS = [
+      "https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js",
+      "https://cdn.plot.ly/plotly-2.35.2.min.js",
+    ];
+    const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+    const PKGS = {
+      midas_civil: { pip: "midas-civil", version: "1.7.7", product: "CIVIL NX" },
+      midas_gen:   { pip: "midas-gen",   version: "1.6.6", product: "GEN NX" },
+    };
+    const pkgOf = (code) => (/^[ \t]*(from|import)[ \t]+midas_gen\b/m.test(code) ? "midas_gen" : "midas_civil");
+
+    // ================================================================
+    //  Code editor (textarea + line numbers)
+    // ================================================================
+    const ed = $("code"), gutter = $("gutter"), gin = $("gutter-inner"), band = $("err-band");
+    const LH = 20, PAD = 10;
+    let lineCount = 0, errLine = 0;
+
+    ed.value = store.get(LS_CODE) ?? STARTER;
+
+    // ---- Python syntax highlighting (colours a <pre> under the transparent textarea) ----
+    const hl = $("hl");
+    const PY_KW = new Set(("and as assert async await break class continue def del elif else except finally for from " +
+      "global if import in is lambda nonlocal not or pass raise return try while with yield match case").split(" "));
+    const PY_CONST = new Set(["True", "False", "None"]);
+    const PY_BI = new Set(("abs all any bool dict divmod enumerate filter float format getattr hasattr input int isinstance " +
+      "len list map max min open pow print range repr reversed round set setattr sorted str sum super tuple type zip").split(" "));
+    const LIB = new Set(("Node Element Boundary Model Section Material Thickness Group Load LoadCombination CS Tendon " +
+      "Temperature MovingLoad Result View NX MAPI_KEY MAPI_BASEURL MAPI_COUNTRY MidasAPI").split(" "));
+    const TOK = new RegExp([
+      /(#[^\n]*)/.source,                                                                    // 1 comment
+      /((?:[rRbBuUfF]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))/.source, // 2 string
+      /(0[xXoObB][\da-fA-F_]+|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d+)?[jJ]?)/.source, // 3 number
+      /(@[A-Za-z_][\w.]*)/.source,                                                           // 4 decorator
+      /([A-Za-z_]\w*)/.source,                                                               // 5 name
+    ].join("|"), "g");
+    function highlight(src) {
+      let out = "", last = 0, prev = "", m;
+      TOK.lastIndex = 0;
+      while ((m = TOK.exec(src))) {
+        const t = m[0];
+        if (m.index > last) out += esc(src.slice(last, m.index));
+        let c = "";
+        if (m[1] !== undefined) c = "com";
+        else if (m[2] !== undefined) c = "str";
+        else if (m[3] !== undefined) c = "num";
+        else if (m[4] !== undefined) c = "dec";
+        else {
+          let k = TOK.lastIndex; while (src[k] === " ") k++;
+          const call = src[k] === "(";
+          if (prev === "def") c = "fn-def";
+          else if (prev === "class") c = "cls-def";
+          else if (PY_CONST.has(t)) c = "const";
+          else if (PY_KW.has(t)) c = "kw";
+          else if (LIB.has(t)) c = "lib";
+          else if (t === "self" || t === "cls") c = "self";
+          else if (call) c = PY_BI.has(t) ? "bi" : "call";
+        }
+        prev = m[5] !== undefined ? t : "";
+        out += c ? '<span class="t-' + c + '">' + esc(t) + "</span>" : esc(t);
+        last = TOK.lastIndex;
+      }
+      return out + esc(src.slice(last)) + "\n";
+    }
+    const HL_LIMIT = 300000;            // characters; beyond this the editor shows plain text
+    function renderHL() {
+      const big = ed.value.length > HL_LIMIT;
+      ed.classList.toggle("plain", big);
+      hl.innerHTML = big ? "" : highlight(ed.value);
+      syncHL();
+    }
+    function syncHL() { hl.style.transform = "translate(" + -ed.scrollLeft + "px," + -ed.scrollTop + "px)"; }
+
+    function renderGutter() {
+      const n = ed.value.split("\n").length;
+      if (n !== lineCount) {
+        let h = "";
+        for (let i = 1; i <= n; i++) h += "<div>" + i + "</div>";
+        gin.innerHTML = h; lineCount = n;
+      }
+      gin.querySelectorAll(".err").forEach((d) => d.classList.remove("err"));
+      if (errLine && errLine <= n) gin.children[errLine - 1].classList.add("err");
+    }
+    function placeBand() {
+      gutter.scrollTop = ed.scrollTop; syncHL();
+      if (!errLine) return band.classList.add("hidden");
+      band.classList.remove("hidden");
+      band.style.top = (PAD + (errLine - 1) * LH - ed.scrollTop) + "px";
+    }
+    function setErrLine(n) { errLine = n || 0; renderGutter(); placeBand(); }
+    function cursorPos() {
+      const before = ed.value.slice(0, ed.selectionStart);
+      const ln = before.split("\n").length, col = before.length - before.lastIndexOf("\n");
+      $("cursor-pos").textContent = "Ln " + ln + ", Col " + col;
+    }
+    let saveT = 0;
+    function onEdit() {
+      if (errLine) setErrLine(0);             // the old error line is stale once you type
+      renderHL(); renderGutter(); cursorPos();
+      clearTimeout(saveT); saveT = setTimeout(() => store.set(LS_CODE, ed.value), 300);
+    }
+    ed.addEventListener("input", onEdit);
+    ed.addEventListener("scroll", placeBand);
+    ed.addEventListener("keyup", cursorPos);
+    ed.addEventListener("click", cursorPos);
+
+    // insert text keeping the browser's undo history
+    function insert(text) {
+      ed.focus();
+      if (!document.execCommand("insertText", false, text)) {
+        ed.setRangeText(text, ed.selectionStart, ed.selectionEnd, "end");
+        onEdit();
+      }
+    }
+    // apply fn to every line touched by the selection; returns [lineStart, newBlock]
+    function editLines(fn) {
+      const v = ed.value, s = ed.selectionStart;
+      let e = ed.selectionEnd;
+      if (e > s && v[e - 1] === "\n") e--;
+      const ls = v.lastIndexOf("\n", s - 1) + 1;
+      let le = v.indexOf("\n", e); if (le < 0) le = v.length;
+      const block = v.slice(ls, le), nb = fn(block.split("\n")).join("\n");
+      if (nb === block) return;
+      ed.setSelectionRange(ls, le); insert(nb);
+      return [ls, nb];
+    }
+
+    ed.addEventListener("keydown", (ev) => {
+      const mod = ev.ctrlKey || ev.metaKey;
+      if (mod && ev.key === "Enter") { ev.preventDefault(); run(); return; }
+      if (mod && (ev.key === "s" || ev.key === "S")) { ev.preventDefault(); download(); return; }
+      if (mod && ev.key === "/") {           // toggle # comments
+        ev.preventDefault();
+        const s0 = ed.selectionStart, e0 = ed.selectionEnd;
+        const r = editLines((ls) => {
+          const body = ls.filter((l) => l.trim());
+          const all = body.length && body.every((l) => /^\s*#/.test(l));
+          const ind = Math.min(...body.map((l) => l.match(/^\s*/)[0].length));
+          return ls.map((l) => !l.trim() ? l : all ? l.replace(/^(\s*)# ?/, "$1") : l.slice(0, ind) + "# " + l.slice(ind));
+        });
+        if (r && s0 === e0) ed.setSelectionRange(r[0] + r[1].split("\n")[0].length, r[0] + r[1].split("\n")[0].length);
+        return;
+      }
+      if (ev.key === "Tab" && !mod && !ev.altKey) {
+        ev.preventDefault();
+        const s = ed.selectionStart, e = ed.selectionEnd, multi = ed.value.slice(s, e).includes("\n");
+        if (ev.shiftKey) {
+          const ls = ed.value.lastIndexOf("\n", s - 1) + 1;
+          let le = ed.value.indexOf("\n", ls); if (le < 0) le = ed.value.length;
+          const oldLen = le - ls;
+          const r = editLines((ls2) => ls2.map((l) => l.replace(/^( {1,4}|\t)/, "")));
+          if (r && !multi) {                     // keep the caret on the same character
+            const c = Math.max(ls, s - (oldLen - r[1].length));
+            ed.setSelectionRange(c, c);
+          }
+        } else if (multi) {
+          editLines((ls) => ls.map((l) => (l.trim() ? "    " + l : l)));
+        } else {
+          const col = s - (ed.value.lastIndexOf("\n", s - 1) + 1);
+          insert(" ".repeat(4 - (col % 4)));
+        }
+        return;
+      }
+      if (ev.key === "Enter" && !mod && !ev.shiftKey && !ev.altKey && !ev.isComposing) {
+        ev.preventDefault();
+        const s = ed.selectionStart, ls = ed.value.lastIndexOf("\n", s - 1) + 1;
+        const line = ed.value.slice(ls, s), ind = line.match(/^[ \t]*/)[0];
+        const extra = /:\s*(#.*)?$/.test(line) ? "    " : "";
+        insert("\n" + ind + extra);
+        return;
+      }
+      if (ev.key === "Backspace" && !mod && ed.selectionStart === ed.selectionEnd) {
+        const s = ed.selectionStart, ls = ed.value.lastIndexOf("\n", s - 1) + 1, before = ed.value.slice(ls, s);
+        if (before.length && /^ +$/.test(before)) {         // delete one indent level of spaces
+          ev.preventDefault();
+          const n = before.length % 4 || 4;
+          ed.setSelectionRange(s - n, s); insert("");
+        }
+      }
+    });
+
+    // ---- file buttons ----
+    function download() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ed.value], { type: "text/x-python" }));
+      a.download = "main.py"; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    }
+    function replaceCode(text) {
+      ed.focus(); ed.select(); insert(text);
+      ed.setSelectionRange(0, 0); ed.scrollTop = 0; onEdit(); placeBand();
+    }
+    $("btn-save").addEventListener("click", download);
+    $("btn-open").addEventListener("click", () => $("file-in").click());
+    $("file-in").addEventListener("change", async () => {
+      const f = $("file-in").files[0]; if (!f) return;
+      replaceCode((await f.text()).replace(/\r\n?/g, "\n"));
+      $("file-in").value = "";
+    });
+    $("btn-example").addEventListener("click", () => {
+      if (ed.value !== STARTER && ed.value.trim() && !confirm("Replace the code in the editor with the example?")) return;
+      replaceCode(STARTER);
+    });
+
+    renderHL(); renderGutter(); cursorPos();
+
+    // ================================================================
+    //  Resizable panes
+    // ================================================================
+    const work = $("work"), leftCol = $("left");
+    const layout = (() => { try { return JSON.parse(store.get(LS_LAYOUT)) || {}; } catch (e) { return {}; } })();
+    if (layout.left) work.style.setProperty("--left", layout.left + "px");
+    if (layout.con) leftCol.style.setProperty("--con", layout.con + "px");
+    function drag(handle, onMove) {
+      handle.addEventListener("pointerdown", (ev) => {
+        ev.preventDefault(); handle.setPointerCapture(ev.pointerId); handle.classList.add("dragging");
+        const move = (e) => onMove(e);
+        const up = () => {
+          handle.classList.remove("dragging");
+          handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", up);
+          store.set(LS_LAYOUT, JSON.stringify(layout));
+        };
+        handle.addEventListener("pointermove", move); handle.addEventListener("pointerup", up);
+      });
+    }
+    drag($("vsplit"), (e) => {
+      const r = work.getBoundingClientRect();
+      layout.left = Math.round(Math.min(r.width - 280, Math.max(260, e.clientX - r.left - 8)));
+      work.style.setProperty("--left", layout.left + "px");
+    });
+    drag($("hsplit"), (e) => {
+      const r = leftCol.getBoundingClientRect();
+      layout.con = Math.round(Math.min(r.height - 120, Math.max(60, r.bottom - e.clientY - 4)));
+      leftCol.style.setProperty("--con", layout.con + "px");
+    });
+
+    // ================================================================
+    //  Output console
+    // ================================================================
+    const con = $("console");
+    function conClear() { con.innerHTML = ""; }
+    function con_(cls, text) {
+      const s = document.createElement("span");
+      if (cls) s.className = cls;
+      s.textContent = text;
+      con.appendChild(s);
+      con.scrollTop = con.scrollHeight;
+      return s;
+    }
+    function conWarn(html) {
+      const s = document.createElement("span"); s.className = "warn"; s.innerHTML = html; con.appendChild(s);
+      con.scrollTop = con.scrollHeight;
+    }
+    $("btn-clear").addEventListener("click", () => { conClear(); $("run-meta").textContent = ""; });
+    // progress bars (tqdm) rewrite a line with \r: keep only the last state of each line
+    const crunch = (t) => t.split("\n").map((l) => { const p = l.split("\r").filter(Boolean); return p.length ? p[p.length - 1] : ""; }).join("\n");
+
+    // ================================================================
+    //  Lazy background loading: Plotly + Pyodide → NumPy/SciPy → midas library
+    // ================================================================
+    const lib = { plotly: "loading", midas: "loading" };
+    const libError = [];
+    const installed = {};                // pkg -> true once pip-installed and imported
+    let py = null;
+    let firstPkg = pkgOf(ed.value);
+
+    const STEPS = [
+      { k: "plotly", label: "3D viewer (Plotly)", w: 10 },
+      { k: "python", label: "Python runtime (Pyodide)", w: 30 },
+      { k: "scipy",  label: "NumPy + SciPy", w: 35 },
+      { k: "midas",  label: PKGS[firstPkg].pip + " " + PKGS[firstPkg].version, w: 25 },
+    ];
+    const step = {};
+    for (const s of STEPS) step[s.k] = { state: "pending", p: 0, detail: "" };
+    let pct = 0;
+
+    function renderLoader() {
+      const total = STEPS.reduce((a, s) => a + s.w, 0);
+      const done = STEPS.reduce((a, s) => a + s.w * (step[s.k].state === "done" ? 1 : step[s.k].p), 0);
+      pct = Math.min(100, Math.round((done / total) * 100));
+      $("progress-fill").style.width = pct + "%";
+      $("progress").setAttribute("aria-valuenow", pct);
+      $("loader-pct").textContent = pct + "%";
+      $("steps").innerHTML = STEPS.map((s) => {
+        const st = step[s.k];
+        return '<li class="' + st.state + '"><span class="ico"></span><span>' + esc(s.label) +
+          (st.detail && st.state === "active" ? ' <span class="detail">— ' + esc(st.detail) + '</span>' : "") + '</span></li>';
+      }).join("");
+      renderStatus(); updateRunBtn();
+    }
+    function setStep(k, state, detail) {
+      step[k].state = state;
+      if (state === "done") step[k].p = 1;
+      if (detail !== undefined) step[k].detail = detail;
+      renderLoader();
+    }
+    const creep = setInterval(() => {   // keep the bar moving during long downloads
+      let any = false;
+      for (const s of STEPS) if (step[s.k].state === "active") { step[s.k].p += (0.9 - step[s.k].p) * 0.03; any = true; }
+      if (any) renderLoader();
+    }, 150);
+
+    function renderStatus() {
+      const el = $("status"), txt = $("status-text");
+      const failed = lib.plotly === "error" || lib.midas === "error";
+      el.className = "pill " + (failed ? "error" : lib.midas === "ready" && lib.plotly === "ready" ? "ready" : "loading");
+      if (failed) txt.textContent = "Loading failed — see the preview panel";
+      else if (lib.midas === "ready" && lib.plotly === "ready") {
+        txt.textContent = Object.keys(installed).map((k) => PKGS[k].pip + " " + PKGS[k].version).join(", ");
+      } else {
+        const act = STEPS.find((s) => step[s.k].state === "active");
+        txt.textContent = "Loading " + (act ? act.label.replace(/ \(.*\)$/, "") : "") + "… " + pct + "%";
+      }
+    }
+
+    function loadScript(src) {
+      return new Promise((ok, fail) => {
+        const s = document.createElement("script");
+        s.src = src; s.async = true; s.onload = ok;
+        s.onerror = () => fail(new Error("Could not load " + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function loadPlotly() {
+      setStep("plotly", "active");
+      for (const src of PLOTLY_SRCS) {
+        try { await loadScript(src); setStep("plotly", "done"); lib.plotly = "ready"; return libChanged(); }
+        catch (e) { libError.push(e.message); }
+      }
+      setStep("plotly", "error"); lib.plotly = "error"; libChanged();
+    }
+
+    async function installPkg(pkg) {
+      const p = PKGS[pkg];
+      await py.runPythonAsync(
+        "import micropip\n" +
+        "await micropip.install('" + p.pip + "==" + p.version + "', deps=False)\n");
+      py.globals.get("warm")(pkg);
+      installed[pkg] = true;
+      try { for (const n of JSON.parse(py.globals.get("lib_names")(pkg))) LIB.add(n); renderHL(); } catch (e) { /* keep defaults */ }
+    }
+
+    async function loadMidas() {
+      let at = "python";
+      try {
+        setStep("python", "active");
+        await loadScript(PYODIDE_URL + "pyodide.js");
+        py = await loadPyodide({ indexURL: PYODIDE_URL });
+        setStep("python", "done");
+        at = "scipy"; setStep("scipy", "active");
+        await py.loadPackage(["micropip", "numpy", "scipy"], {
+          messageCallback: (m) => { if (/^Loading /.test(m)) setStep("scipy", "active", m.replace(/^Loading /, "")); },
+        });
+        setStep("scipy", "done");
+        at = "midas"; setStep("midas", "active", "requests, colorama, tqdm");
+        await py.runPythonAsync(
+          "import micropip\n" +
+          "await micropip.install(['requests', 'colorama', 'tqdm'])\n" +
+          "import tqdm; tqdm.tqdm.monitor_interval = 0   # no background threads in the browser\n");
+        await py.runPythonAsync($("glue").textContent);
+        setStep("midas", "active", PKGS[firstPkg].pip);
+        await installPkg(firstPkg);
+        setStep("midas", "done");
+        lib.midas = "ready";
+      } catch (e) {
+        py = null;
+        setStep(at, "error", String(e && e.message || e));
+        libError.push(String(e && e.message || e));
+        lib.midas = "error";
+      }
+      libChanged();
+    }
+
+    let ranOnce = false, pendingRun = false;
+    function libChanged() {
+      renderStatus(); updateRunBtn();
+      if (lib.plotly === "error" || lib.midas === "error") {
+        clearInterval(creep);
+        $("loader-title").textContent = "Could not load everything MIDAS Python (Web) needs";
+        $("loader-hint").textContent = "Check the internet connection and reload the page. Error details:";
+        $("loader").classList.add("failed");
+        $("load-errors").className = "";
+        $("load-errors").innerHTML = '<pre class="code">' + esc(libError.join("\n")) + '</pre>';
+        if (pendingRun) { pendingRun = false; con_("err", "Run cancelled: the Python library could not load.\n"); updateRunBtn(); }
+        return;
+      }
+      if (lib.plotly === "ready" && lib.midas === "ready") {
+        clearInterval(creep);
+        if (pendingRun || !ranOnce) run();     // show the current code right away
+      }
+    }
+
+    // ================================================================
+    //  Run
+    // ================================================================
+    let running = false, model = null, lastRun = null;
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    $("run-kbd").textContent = isMac ? "⌘ ↵" : "Ctrl ↵";
+    $("run").title = "Run python code (" + (isMac ? "⌘" : "Ctrl") + "+Enter)";
+
+    function updateRunBtn() {
+      const b = $("run"), ready = lib.midas === "ready" && lib.plotly === "ready";
+      const failed = lib.midas === "error" || lib.plotly === "error";
+      b.classList.toggle("queued", pendingRun && !ready);
+      b.disabled = running || failed;
+      $("run-play").classList.toggle("hidden", running || (pendingRun && !ready));
+      $("run-busy").classList.toggle("hidden", !(running || (pendingRun && !ready)));
+      $("run-label").textContent = running ? "Running…" : pendingRun && !ready ? "Queued — loading " + pct + "%" : "Run python code";
+    }
+    $("run").addEventListener("click", run);
+
+    const paint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 20)));
+    let runNo = 0;
+
+    async function run() {
+      if (running) return;
+      if (lib.midas === "error" || lib.plotly === "error") return;
+      if (lib.midas !== "ready" || lib.plotly !== "ready") {
+        if (!pendingRun) {
+          pendingRun = true;
+          conClear();
+          con_("meta", "Run queued — it starts automatically once the library has loaded.\n");
+        }
+        return updateRunBtn();
+      }
+      pendingRun = false; running = true; updateRunBtn();
+      const code = ed.value, pkg = pkgOf(code);
+      setErrLine(0);
+      conClear();
+      $("run-meta").textContent = "";
+      await paint();
+
+      if (!installed[pkg]) {
+        con_("meta", "Installing " + PKGS[pkg].pip + " " + PKGS[pkg].version + "…\n");
+        $("status").className = "pill loading"; $("status-text").textContent = "Installing " + PKGS[pkg].pip + "…";
+        try { await installPkg(pkg); conClear(); }
+        catch (e) {
+          con_("err", "Could not install " + PKGS[pkg].pip + ":\n" + String(e && e.message || e) + "\n");
+          running = false; updateRunBtn(); renderStatus(); return;
+        }
+        renderStatus();
+        await paint();
+      }
+
+      let r;
+      try { r = JSON.parse(py.globals.get("run_user")(code, pkg)); }
+      catch (e) { r = { ok: false, out: "", error: String(e && e.message || e), line: null, geom: null, net_errors: [] }; }
+      runNo++; ranOnce = true; running = false;
+      lastRun = r;
+
+      // ---- console ----
+      const out = crunch(r.out || "");
+      if (r.truncated) con_("meta", "… (earlier output trimmed)\n");
+      if (out) con_("", out.endsWith("\n") ? out : out + "\n");
+      if (r.error) con_("err", r.error);
+      const p = PKGS[pkg].product;
+      if (r.placeholder) {
+        conWarn('Nothing was sent to ' + p + ': <code>MAPI_KEY("your-mapi-key")</code> is still the placeholder, so this run ' +
+          "was treated as <code>NX.OFFLINE = True</code>. Paste your key from <b>Apps &gt; API Settings</b> in " + p + " to send the model.");
+      } else if (r.net_errors && r.net_errors.length) {
+        conWarn("A request to " + p + " failed. In the browser this is almost always a CORS block, or " + p +
+          " is not running / not connected (<b>Apps &gt; Connect</b>).<br><code>" + esc(r.net_errors[0]) + "</code>");
+      } else if (r.last_status === 404 && !r.ok) {
+        conWarn(p + " model is not connected. Click <b>Apps &gt; Connect</b> in " + p + ", and make sure the MAPI-Key matches.");
+      } else if (r.last_status === 401 && !r.ok) {
+        conWarn("The MAPI-Key is invalid. Refresh the MAPI-Key in " + p + " and try again.");
+      }
+      if (!out && !r.error) con_("meta", "(no output)\n");
+      const t = r.time != null ? (r.time < 1 ? Math.round(r.time * 1000) + " ms" : r.time.toFixed(2) + " s") : "";
+      $("run-meta").innerHTML = (r.ok ? '<span style="color:var(--ok-fg)">✓</span> ' : '<span style="color:var(--err-strong)">✕</span> ') +
+        "Run " + runNo + (t ? " · " + t : "") + (r.requests ? " · " + r.requests + " request" + (r.requests > 1 ? "s" : "") + " to " + p : "") +
+        (r.offline ? " · offline, nothing sent" : "");
+
+      // ---- editor error marker ----
+      if (r.line) {
+        setErrLine(r.line);
+        const top = PAD + (r.line - 1) * LH;           // scroll the error line into view
+        if (top < ed.scrollTop || top > ed.scrollTop + ed.clientHeight - LH * 2) ed.scrollTop = Math.max(0, top - ed.clientHeight / 3);
+        placeBand();
+      }
+
+      // ---- preview ----
+      const g = r.geom;
+      model = g ? {
+        nodes: g.nodes.map(([ID, X, Y, Z]) => ({ ID, X, Y, Z })),
+        elements: g.elements.map(([ID, NODE, SECT, C]) => ({ ID, NODE, SECT, C })),
+        supports: g.supports.map((node) => ({ node })),
+        springs: g.springs || [], elinks: g.elinks || [], rlinks: g.rlinks || [],
+      } : null;
+      draw();
+      updateRunBtn();
+    }
+
+    // ================================================================
+    //  3D preview
+    // ================================================================
+    // ---- ID label size: 0.5× … 3× of 11 px, remembered in this browser ----
+    const LBL_BASE = 11, LS_LBL = "midas-py-playground:label-scale";
+    let lblScale = Math.min(3, Math.max(0.5, parseFloat(store.get(LS_LBL)) || 1));
+    const lblPop = $("lbl-pop"), lblBtn = $("lbl-btn"), lblRange = $("lbl-range");
+    const showLbl = () => { $("lbl-val").textContent = lblScale.toFixed(2).replace(/\.?0+$/, "") + "× · " +
+      +(LBL_BASE * lblScale).toFixed(1) + " px"; };
+    lblRange.value = lblScale; showLbl();
+    function lblOpen(open) {
+      lblPop.classList.toggle("hidden", !open);
+      lblBtn.setAttribute("aria-expanded", String(open));
+      if (open) lblRange.focus();
+    }
+    lblBtn.addEventListener("click", () => lblOpen(lblPop.classList.contains("hidden")));
+    document.addEventListener("pointerdown", (ev) => { if (!ev.target.closest(".lblsize")) lblOpen(false); });
+    lblPop.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { lblOpen(false); lblBtn.focus(); } });
+    let lblFrame = 0;
+    lblRange.addEventListener("input", () => {
+      lblScale = Number(lblRange.value); showLbl(); store.set(LS_LBL, String(lblScale));
+      if (!view.nid && !view.eid) return;                     // nothing to resize right now
+      if (!lblFrame) lblFrame = requestAnimationFrame(() => { lblFrame = 0; draw(); });
+    });
+
+    const view = { node: false, nid: false, eid: false, support: true, spring: false, elink: false, rlink: false };   // default: supports only
+    const SW = {   // tiny legend swatches in goFigure's colours
+      node:    '<svg viewBox="0 0 10 10" width="9" height="9"><circle cx="5" cy="5" r="3.5" fill="#1296e2"/></svg>',
+      nid:     '<svg viewBox="0 0 10 10" width="9" height="9"><text x="5" y="8.6" text-anchor="middle" font-size="10" font-weight="700" fill="#1a6fd1">N</text></svg>',
+      eid:     '<svg viewBox="0 0 10 10" width="9" height="9"><text x="5" y="8.6" text-anchor="middle" font-size="10" font-weight="700" fill="#e8590c">E</text></svg>',
+      support: '<svg viewBox="0 0 10 10" width="9" height="9"><path d="M5 0 10 5 5 10 0 5Z" fill="#87ce03"/></svg>',
+      spring:  '<svg viewBox="0 0 10 10" width="9" height="9"><circle cx="5" cy="5" r="4.5" fill="#e21284"/></svg>',
+      elink:   '<svg viewBox="0 0 10 10" width="9" height="9"><path d="M0 5h4M6 5h4" stroke="#ff7272" stroke-width="2.5"/></svg>',
+      rlink:   '<svg viewBox="0 0 10 10" width="9" height="9"><path d="M1 5h1M4.5 5h1M8 5h1" stroke="#03e428" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    };
+    $("toggles").innerHTML = [
+      ["node", "Nodes", "Node dots (turn off for faster orbit on big models)"],
+      ["nid", "Node ID", "Node numbers"], ["eid", "Element ID", "Element numbers, at each element's CENTER"],
+      ["support", "Supports", "Boundary.Support"], ["spring", "Springs", "Boundary.PointSpring"],
+      ["elink", "Elastic links", "Boundary.ElasticLink"], ["rlink", "Rigid links", "Boundary.RigidLink"],
+    ].map(([k, label, title]) => '<button type="button" class="tog" data-k="' + k + '" aria-pressed="' + view[k] + '" title="' + title +
+      '">' + SW[k] + '<span>' + label + '</span></button>').join("");
+    $("toggles").addEventListener("click", (ev) => {
+      const b = ev.target.closest(".tog"); if (!b) return;
+      const k = b.dataset.k; view[k] = !view[k];
+      b.setAttribute("aria-pressed", String(view[k]));
+      draw();
+    });
+    $("err-badge").addEventListener("click", () => {
+      if (!errLine) return;
+      const ls = ed.value.split("\n").slice(0, errLine - 1).join("\n").length + (errLine > 1 ? 1 : 0);
+      ed.focus(); ed.setSelectionRange(ls, ls); cursorPos();
+      ed.scrollTop = Math.max(0, PAD + (errLine - 1) * LH - ed.clientHeight / 3); placeBand();
+    });
+
+    function showPanel(which) {          // "loader" | "plot" | "empty"
+      $("loader").classList.toggle("hidden", which !== "loader");
+      $("plot").classList.toggle("hidden", which !== "plot");
+      $("empty").classList.toggle("hidden", which !== "empty");
+    }
+
+    let plotted = false;
+    function draw() {
+      const r = lastRun;
+      const badge = $("err-badge");
+      badge.classList.toggle("hidden", !(r && r.error));
+      if (r && r.error) badge.textContent = r.line ? "Error · line " + r.line : "Error";
+      if (!ranOnce || lib.plotly !== "ready") return showPanel("loader");
+
+      const m = model;
+      const counts = m ? m.nodes.length + " nodes · " + m.elements.length + " elements" +
+        (m.supports.length ? " · " + m.supports.length + " supports" : "") : "";
+      $("model-meta").textContent = counts;
+      if (!m || !m.nodes.length) {
+        $("empty-title").textContent = r && r.error ? "The script stopped before creating any nodes" : "The script ran, but created no nodes";
+        $("empty-text").textContent = r && r.error ? "See the error in the Output panel." : "Add Node(...) / Element(...) calls and press Run.";
+        return showPanel("empty");
+      }
+      showPanel("plot");
+      const plot = $("plot");
+      const fig = bridgeFigure(m, view);
+      // "data" aspect scales the box to unit volume, so long/flat models overflow the view;
+      // scale it so the longest side is 1 instead — same proportions, always fits
+      const span = (k) => { let lo = Infinity, hi = -Infinity;
+        for (const n of m.nodes) { if (n[k] < lo) lo = n[k]; if (n[k] > hi) hi = n[k]; } return hi - lo; };
+      const dx = span("X") + 2, dy = span("Y") + 2, dz = span("Z") + 0.001, mx = Math.max(dx, dy, dz);
+      fig.layout.scene.aspectmode = "manual";
+      fig.layout.scene.aspectratio = { x: dx / mx, y: dy / mx, z: dz / mx };
+      fig.layout.scene.camera.eye = { x: -1.2, y: -1.2, z: 1.0 };
+      fig.layout.uirevision = "keep";   // keep the camera between runs
+      delete fig.layout.height; fig.layout.autosize = true;
+      // nothing has hover info, so skip the per-mouse-move pick render pass
+      fig.layout.hovermode = false; fig.layout.scene.hovermode = false;
+      if (!view.node) fig.traces = fig.traces.filter((t) => !(t.mode === "markers" && t.marker && t.marker.color === "#1296e2"));
+      if (view.nid) fig.traces.push({ type: "scatter3d", mode: "text", hoverinfo: "skip", showlegend: false,
+        x: m.nodes.map((n) => n.X), y: m.nodes.map((n) => n.Y), z: m.nodes.map((n) => n.Z),
+        text: m.nodes.map((n) => String(n.ID)), textposition: "top right",
+        textfont: { size: LBL_BASE * lblScale, color: "#1a6fd1", family: "Source Sans 3, Arial, sans-serif" } });
+      if (view.eid) {
+        const byId = new Map(m.nodes.map((n) => [n.ID, n]));
+        const ex = [], ey = [], ez = [], et = [];
+        for (const e of m.elements) {
+          let c = e.C;
+          if (!c) {                    // no CENTER from the library: average of the element's nodes
+            const ps = e.NODE.map((id) => byId.get(id)).filter(Boolean);
+            if (!ps.length) continue;
+            c = ["X", "Y", "Z"].map((k) => ps.reduce((a, p) => a + p[k], 0) / ps.length);
+          }
+          ex.push(c[0]); ey.push(c[1]); ez.push(c[2]); et.push(String(e.ID));
+        }
+        fig.traces.push({ type: "scatter3d", mode: "text", hoverinfo: "skip", showlegend: false,
+          x: ex, y: ey, z: ez, text: et, textposition: "middle center",
+          textfont: { size: LBL_BASE * lblScale, color: "#e8590c", family: "Source Sans 3, Arial, sans-serif" } });
+      }
+      const config = { displayModeBar: false, displaylogo: false, responsive: true,
+        // Plotly draws 3D at 2× pixels by default, even on 1× screens; match the screen instead
+        plotGlPixelRatio: GL_RATIO };
+      if (!plotted) { Plotly.newPlot(plot, fig.traces, fig.layout, config); plotted = true; }
+      else Plotly.react(plot, fig.traces, fig.layout, config);
+      hookScene(plot);
+      if (patchTextOffset(plot)) Plotly.react(plot, fig.traces, fig.layout, config);   // re-place labels once
+      kick();
+    }
+
+    // Plotly's 3D text sits one font-size away from its point ("top right" = alignment [1, 1]).
+    // Labels read better closer in: scale that offset to 0.6× in the text renderer (all label sizes).
+    // Element IDs are centred (alignment [0, 0]), so only node IDs move.
+    const LABEL_OFFSET = 0.6;
+    let textPatched = false;
+    function patchTextOffset(plot) {
+      if (textPatched) return false;
+      let obj = null;
+      try {
+        const tr = plot._fullLayout.scene._scene.traces;
+        for (const k in tr) if (tr[k] && tr[k].textMarkers) { obj = tr[k].textMarkers; break; }
+      } catch (e) { return false; }
+      if (!obj) return false;                                     // no text drawn yet; try on a later draw
+      const proto = Object.getPrototypeOf(obj), update = proto.update;
+      if (typeof update !== "function") return false;
+      const scale = (a) => (Array.isArray(a) ? a.map(scale) : typeof a === "number" ? a * LABEL_OFFSET : a);
+      proto.update = function (opts) {
+        if (opts && opts.alignment) opts = Object.assign({}, opts, { alignment: scale(opts.alignment) });
+        return update.call(this, opts);
+      };
+      textPatched = true;
+      return true;
+    }
+
+    // ---- 3D view robustness ----
+    // Plotly's 3D render loop is `loop(){ render(); requestAnimationFrame(loop) }`: one exception inside a
+    // frame stops it for good, and the view then only repaints on explicit redraws (e.g. a wheel zoom).
+    // So: (1) the per-frame render callback can't throw, (2) a watchdog notices a stopped loop and keeps
+    // the view drawing while you interact. Turntable mode, pan/zoom and camera timing are Plotly's defaults; only the turn speed is raised.
+    const GL_RATIO = Math.min(window.devicePixelRatio || 1, 1.5);
+    const ROTATE_SPEED = 2;            // 2× Plotly's default turn speed; raise/lower to taste
+    const gl3d = { scene: null, lastTick: 0, ours: false, active: 0, warned: false };
+    function warnOnce(e) {
+      if (gl3d.warned) return;
+      gl3d.warned = true;
+      console.warn("3D view: recovered from a rendering error", e);
+    }
+    function hookScene(plot) {
+      let sc;
+      try { sc = plot._fullLayout.scene._scene; } catch (e) { return; }
+      if (!sc || !sc.glplot || !sc.camera || sc.glplot.__hooked) return;
+      const gp = sc.glplot, cam = sc.camera;
+      cam.rotateSpeed = ROTATE_SPEED;                              // turntable turn per mouse move (Plotly default 1)
+      const tick = cam.tick;
+      cam.tick = function () {                                     // called once per frame by Plotly's loop
+        if (!gl3d.ours) gl3d.lastTick = performance.now();
+        return tick.apply(this, arguments);
+      };
+      const onrender = gp.onrender;
+      gp.onrender = function () {
+        try { return onrender && onrender.apply(this, arguments); } catch (e) { warnOnce(e); }
+      };
+      gp.__hooked = true;
+      gl3d.scene = sc; gl3d.lastTick = performance.now();
+    }
+    function kick() { gl3d.active = performance.now(); }         // something changed: make sure it gets drawn
+    ["pointerdown", "pointermove", "wheel", "keydown"].forEach((ev) => $("stage").addEventListener(ev, kick, { passive: true }));
+    (function watchdog() {
+      const sc = gl3d.scene, now = performance.now();
+      if (sc && plotted && !$("plot").classList.contains("hidden") && now - gl3d.active < 1500 &&
+          now - gl3d.lastTick > 200) {                             // Plotly's loop has stopped: drive it ourselves
+        gl3d.ours = true;
+        try { sc.glplot.redraw(); } catch (e) { warnOnce(e); }
+        gl3d.ours = false;
+      }
+      requestAnimationFrame(watchdog);
+    })();
+    new ResizeObserver(() => { if (plotted && !$("plot").classList.contains("hidden")) Plotly.Plots.resize($("plot")); }).observe($("stage"));
+
+    // ---------------- start ----------------
+    renderLoader();
+    draw();
+    const splash = $("splash");
+    requestAnimationFrame(() => {
+      splash.classList.add("hide");
+      setTimeout(() => splash.remove(), 600);
+      loadPlotly();
+      loadMidas();
+      ed.setSelectionRange(0, 0); ed.focus(); ed.scrollTop = 0; placeBand(); cursorPos();
+    });
+  })();
+  </script>
+</body>
+</html>

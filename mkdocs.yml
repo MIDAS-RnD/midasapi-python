@@ -86,7 +86,7 @@ nav:
     - ‎ ‎ ‎ 1D Elements: Element/1D.md
     - ‎ ‎ ‎ 2D Elements: Element/2D.md
     - ‎ ‎ ‎ 3D Elements: Element/3D.md 
-    - ‎ ‎ ‎ Stiffness Scale Factor: Element/ElemetScaleFactor.md
+    - ‎ ‎ ‎ Stiffness Scale Factor: Element/ElementScaleFactor.md
 
   - Section Properties:
     - Section : Section/index.md
@@ -223,6 +223,8 @@ nav:
 
   - Utilities : Utilities/index.md
 
+  - Advanced : Advanced/nx.md
+
   - Examples :
     - Examples : Examples/index.md
     - ‎ ‎ ‎ 3-D Simple 2-Bay Frame : Examples/ex01.md
@@ -232,6 +234,10 @@ nav:
     - ‎ ‎ ‎ PSC Box Girder Bridge : Examples/ex05.md
     - ‎ ‎ ‎ PSC-I Composite Bridge : Examples/ex06.md
     - ‎ ‎ ‎ RC Building : Examples/gen_ex01.md
+    # - ‎ ‎ ‎ Simple Beam : Examples/basic_01.md
+    # - ‎ ‎ ‎ Cantilever Beam : Examples/basic_02.md
+    # - ‎ ‎ ‎ Truss : Examples/basic_03.md
+    # - ‎ ‎ ‎ Arch : Examples/basic_04.md
 
   # - Graphs : funGRAPH/index.md
   - Release Notes : Release Notes/index.md
