@@ -131,6 +131,29 @@
     #code.plain { color: var(--text); -webkit-text-fill-color: var(--text); }   /* very large files: no highlighting */
     #code::selection { background: var(--ring); }
 
+    /* ---------- suggestions (completion list + parameter hint) ---------- */
+    .ac { position: fixed; z-index: 50; width: 440px; max-width: calc(100vw - 8px); background: var(--bg);
+      border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); overflow: hidden; }
+    .ac-list { max-height: 218px; overflow: auto; padding: 3px 0; }
+    .ac-item { display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px; cursor: pointer; white-space: nowrap; }
+    .ac-item:hover { background: var(--card); }
+    .ac-item.sel { background: var(--info-bg); }
+    .ac-k { flex: none; width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--sec-bg); font: 600 11px/1 "Source Code Pro", ui-monospace, monospace; color: var(--muted); }
+    .ac-k.k-function { color: var(--hl-fn); } .ac-k.k-class { color: var(--hl-lib); } .ac-k.k-module { color: var(--hl-kw); }
+    .ac-k.k-variable, .ac-k.k-property { color: var(--hl-self); } .ac-k.k-keyword { color: var(--hl-kw); }
+    .ac-n { flex: none; font: 13px/1 "Source Code Pro", ui-monospace, monospace; color: var(--text); }
+    .ac-n b { color: var(--primary); font-weight: 600; }
+    .ac-d { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; color: var(--muted);
+      font: 11.5px/1 "Source Code Pro", ui-monospace, monospace; }
+    .ac-doc, .sig-tip { font-size: 12px; color: var(--muted); }
+    .ac-doc { border-top: 1px solid var(--border); padding: 6px 10px; max-height: 110px; overflow: auto; background: var(--card); }
+    .ac-doc .sig, .sig-tip .sig { font-family: "Source Code Pro", ui-monospace, monospace; color: var(--text); word-break: break-word; }
+    .ac-doc .doc, .sig-tip .doc { margin-top: 3px; line-height: 1.4; }
+    .sig-tip { position: fixed; z-index: 49; max-width: min(640px, calc(100vw - 8px)); padding: 6px 10px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.16); }
+    .sig-tip .sig b { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .sig-tip .doc { max-height: 2.9em; overflow: hidden; }
     /* ---------- output console ---------- */
     .console-card { flex: none; height: var(--con, 170px); }
     #console { flex: 1; min-height: 0; margin: 0; padding: 8px 10px; overflow: auto; font-size: 12.5px; line-height: 18px;
@@ -498,6 +521,8 @@ def run_user(code, pkg):
         sys.stdout, sys.stderr = old
     dt = time.perf_counter() - t0
 
+    global _last_ns
+    _last_ns = {k: v for k, v in ns.items() if not k.startswith("__")}   # for editor suggestions
     out = _ANSI.sub("", buf.getvalue())
     return _json.dumps({
         "ok": not err, "out": out[-20000:], "truncated": len(out) > 20000,
@@ -519,6 +544,188 @@ def lib_names(pkg):
         if getattr(o, "__module__", "") and str(getattr(o, "__module__", "")).startswith(pkg):
             out.append(n)
     return _json.dumps(out)
+
+
+# ---------------------------------------------------------------------------
+#  Code completion for the editor: names come from live introspection of the
+#  midas package, the code's own import lines (numpy, scipy, ...) and the
+#  variables left by the last Run. Nothing is executed except import lines.
+# ---------------------------------------------------------------------------
+import ast, builtins, inspect, keyword
+
+_last_ns = {}
+_comp = {"key": None, "ns": {}}
+_IDENT = re.compile(r"[A-Za-z_]\w*")
+
+
+def _import_lines(code):
+    try:
+        return [ast.unparse(n) for n in ast.walk(ast.parse(code)) if isinstance(n, (ast.Import, ast.ImportFrom))]
+    except SyntaxError:                        # mid-edit: fall back to complete-looking import lines
+        return [l.strip() for l in code.splitlines()
+                if re.match(r"\s*(import|from)\s+[A-Za-z_]", l) and not l.rstrip().endswith((",", "(", "\\", "import"))]
+
+
+def _comp_ns(code, pkg):
+    imps = _import_lines(code)
+    key = (pkg, tuple(imps))
+    if _comp["key"] != key:
+        ns = {}
+        old = sys.stdout, sys.stderr
+        sys.stdout = sys.stderr = io.StringIO()
+        try:
+            try:
+                exec("from %s import *" % pkg, ns)
+            except BaseException:              # noqa: BLE001
+                pass
+            for line in imps:
+                try:
+                    exec(line, ns)
+                except BaseException:          # noqa: BLE001  (missing module, typo while typing, ...)
+                    pass
+        finally:
+            sys.stdout, sys.stderr = old
+        _comp["key"], _comp["ns"] = key, ns
+    merged = dict(_last_ns)
+    merged.update(_comp["ns"])
+    return merged
+
+
+def _resolve(expr, ns):
+    parts = [p.strip() for p in expr.split(".")]
+    if parts[0] in ns:
+        obj = ns[parts[0]]
+    elif hasattr(builtins, parts[0]):
+        obj = getattr(builtins, parts[0])
+    else:
+        raise NameError(parts[0])
+    for p in parts[1:]:
+        obj = getattr(obj, p)
+    return obj
+
+
+def _kind(o):
+    if inspect.ismodule(o):
+        return "module"
+    if inspect.isclass(o):
+        return "class"
+    if callable(o):
+        return "function"
+    return "variable"
+
+
+def _sig_text(o):
+    try:
+        return str(inspect.signature(o))
+    except (TypeError, ValueError):
+        first = (getattr(o, "__doc__", "") or "").strip().splitlines()
+        if first and "(" in first[0]:
+            return first[0][first[0].find("("):]
+        return "(...)"
+
+
+def _own_doc(o):
+    """The object's own docstring (a class's inherited base-class doc says nothing about it)."""
+    try:
+        if inspect.isclass(o):
+            d = vars(o).get("__doc__") or (vars(o).get("__init__") and vars(o)["__init__"].__doc__) or ""
+        else:
+            d = inspect.getdoc(o) or ""
+    except Exception:                          # noqa: BLE001
+        d = ""
+    d = inspect.cleandoc(d) if d else ""
+    paras = [x.strip() for x in d.split("\n\n") if x.strip()]
+    name = getattr(o, "__name__", "")
+    if len(paras) > 1 and name and paras[0].startswith(name + "("):   # numpy ufuncs: 1st paragraph = signature
+        paras = paras[1:]
+    para = paras[0] if paras else ""
+    return (para[:400] + "…") if len(para) > 400 else para
+
+
+def _detail(o, kind):
+    if kind in ("function", "class"):
+        s = _sig_text(o)
+        return s if len(s) <= 70 else s[:69] + "…"
+    if kind == "variable" and o is not None:
+        if isinstance(o, (int, float, bool, str)) and len(repr(o)) <= 24:
+            return type(o).__name__ + " = " + repr(o)
+        return type(o).__name__
+    return kind
+
+
+def complete(expr, code, pkg):
+    """Suggestions for `expr` (e.g. 'np.lin', 'Element.', 'Bou') → JSON [[name, kind, detail], ...]."""
+    try:
+        prepare(pkg)
+        ns = _comp_ns(code, pkg)
+    except Exception:                          # noqa: BLE001
+        return "[]"
+    base, dot, part = expr.rpartition(".")
+    src = None
+    if dot:
+        try:
+            src = _resolve(base, ns)
+        except Exception:                      # noqa: BLE001
+            return "[]"
+        names = set(dir(src))
+    else:
+        names = set(ns) | set(vars(builtins)) | set(keyword.kwlist)
+        names |= {w for w in _IDENT.findall(code) if len(w) > 2 and w != part}
+    pl = part.lower()
+    cand = [n for n in names if n.lower().startswith(pl) and n != part
+            and (not n.startswith("_") or part.startswith("_"))]
+    cand.sort(key=lambda n: (not n.startswith(part), n.lower()))
+    out = []
+    for n in cand[:80]:
+        o, kind = None, "variable"
+        if src is None:
+            if n in ns:
+                o = ns[n]; kind = _kind(o)
+            elif keyword.iskeyword(n):
+                kind = "keyword"
+            elif hasattr(builtins, n):
+                o = getattr(builtins, n); kind = _kind(o)
+            else:
+                kind = "word"
+        else:
+            try:
+                st = inspect.getattr_static(src, n)
+            except Exception:                  # noqa: BLE001
+                st = None
+            if isinstance(st, property):
+                kind = "property"
+            else:
+                try:
+                    o = getattr(src, n); kind = _kind(o)
+                except Exception:              # noqa: BLE001
+                    pass
+        out.append([n, kind, _detail(o, kind) if kind not in ("keyword", "word", "property") else kind])
+    return _json.dumps(out)
+
+
+def signature(expr, code, pkg):
+    """Call tip for `expr(` → JSON {name, params: [...], doc} or null."""
+    try:
+        prepare(pkg)
+        o = _resolve(expr, _comp_ns(code, pkg))
+    except Exception:                          # noqa: BLE001
+        return "null"
+    if not callable(o):
+        return "null"
+    try:
+        params = [str(p) for p in inspect.signature(o).parameters.values()]
+    except (TypeError, ValueError):
+        s = _sig_text(o).strip("()")
+        params, depth, cur = [], 0, ""
+        for ch in s:                           # split on top-level commas
+            depth += ch in "([{" ; depth -= ch in ")]}"
+            if ch == "," and depth == 0:
+                params.append(cur.strip()); cur = ""
+            else:
+                cur += ch
+        if cur.strip():
+            params.append(cur.strip())
+    return _json.dumps({"name": expr.split(".")[-1], "params": params, "doc": _own_doc(o)})
 
 </script>
 
@@ -803,6 +1010,7 @@ function bridgeFigure(m, show) {
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
     }
     function replaceCode(text) {
+      if (typeof suggestReset === "function") suggestReset();
       ed.focus(); ed.select(); insert(text);
       ed.setSelectionRange(0, 0); ed.scrollTop = 0; onEdit(); placeBand();
     }
@@ -877,7 +1085,7 @@ function bridgeFigure(m, show) {
     const lib = { plotly: "loading", midas: "loading" };
     const libError = [];
     const installed = {};                // pkg -> true once pip-installed and imported
-    let py = null;
+    let py = null, pyComplete = null, pySignature = null;
     let firstPkg = pkgOf(ed.value);
 
     const STEPS = [
@@ -975,6 +1183,7 @@ function bridgeFigure(m, show) {
           "await micropip.install(['requests', 'colorama', 'tqdm'])\n" +
           "import tqdm; tqdm.tqdm.monitor_interval = 0   # no background threads in the browser\n");
         await py.runPythonAsync($("glue").textContent);
+        pyComplete = py.globals.get("complete"); pySignature = py.globals.get("signature");
         setStep("midas", "active", PKGS[firstPkg].pip);
         await installPkg(firstPkg);
         setStep("midas", "done");
@@ -1008,6 +1217,227 @@ function bridgeFigure(m, show) {
     }
 
     // ================================================================
+    //  Suggestions: completion list + parameter hints, from live Python introspection
+    //  (midas package, the code's import lines, and variables from the last Run)
+    // ================================================================
+    const ac = { open: false, items: [], sel: 0, start: 0, base: "", suppress: false, docs: new Map() };
+    const sig = { open: false, key: "", cache: new Map() };
+    const KIND = { function: "ƒ", class: "C", module: "M", variable: "v", property: "p", keyword: "k", word: "a" };
+    const acBox = document.createElement("div");
+    acBox.className = "ac hidden"; acBox.setAttribute("role", "listbox");
+    acBox.innerHTML = '<div class="ac-list"></div><div class="ac-doc"></div>';
+    const acList = acBox.firstChild, acDoc = acBox.lastChild;
+    const tip = document.createElement("div");
+    tip.className = "sig-tip hidden";
+    document.body.append(acBox, tip);
+    for (const el of [acBox, tip]) el.addEventListener("mousedown", (ev) => ev.preventDefault());   // keep editor focus
+
+    let charW = 8;
+    function measureChar() {
+      const s = document.createElement("span");
+      s.textContent = "M".repeat(200);
+      s.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+      hl.appendChild(s); charW = s.getBoundingClientRect().width / 200 || charW; s.remove();
+    }
+    measureChar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureChar);
+
+    // viewport position of the character at text offset `pos`
+    function caretXY(pos) {
+      const v = ed.value, ls = v.lastIndexOf("\n", pos - 1) + 1;
+      let row = 0;
+      for (let i = 0; i < ls; i++) if (v.charCodeAt(i) === 10) row++;
+      let col = 0;
+      for (let i = ls; i < pos; i++) col += v[i] === "\t" ? 4 - (col % 4) : 1;
+      const r = ed.getBoundingClientRect();
+      return { x: r.left + 12 + col * charW - ed.scrollLeft, y: r.top + PAD + row * LH - ed.scrollTop };
+    }
+    function lineBefore() {
+      const pos = ed.selectionStart, ls = ed.value.lastIndexOf("\n", pos - 1) + 1;
+      return { pos, ls, before: ed.value.slice(ls, pos) };
+    }
+    // is the end of `s` inside a string or a comment? (single line; good enough for typing)
+    function inStrOrComment(s) {
+      let q = null;
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        if (q) {
+          if (c === "\\") { i++; continue; }
+          if (s.startsWith(q, i)) { i += q.length - 1; q = null; }
+        } else if (c === "#") return true;
+        else if (c === '"' || c === "'") { q = s.startsWith(c.repeat(3), i) ? c.repeat(3) : c; i += q.length - 1; }
+      }
+      return !!q;
+    }
+    const pyReady = () => lib.midas === "ready" && pyComplete && !running;
+
+    // ---------------- completion list ----------------
+    function acClose() {
+      if (!ac.open) return;
+      ac.open = false; acBox.classList.add("hidden");
+    }
+    function acQuery(force) {
+      if (!pyReady() || ed.selectionStart !== ed.selectionEnd) return acClose();
+      const { pos, before } = lineBefore();
+      if (inStrOrComment(before) || /\b(def|class|as)\s+\w*$/.test(before) || /^\s*(import|from)\s+[\w.]*$/.test(before) && !force) return acClose();
+      const m = before.match(/(?:[A-Za-z_]\w*\.)*(?:[A-Za-z_]\w*)?$/);
+      const expr = m ? m[0] : "";
+      const prev = before[before.length - expr.length - 1];
+      if (prev && /[\w.]/.test(prev)) return acClose();          // 1.5, 1e5, f().x … not handled
+      const dot = expr.lastIndexOf("."), part = expr.slice(dot + 1);
+      if (!force && (dot < 0 ? part.length < 2 : false)) return acClose();
+      let items = [];
+      try { items = JSON.parse(pyComplete(expr, ed.value, pkgOf(ed.value))); } catch (e) { items = []; }
+      if (!items.length) return acClose();
+      Object.assign(ac, { open: true, items, sel: 0, start: pos - part.length, base: expr.slice(0, dot + 1), part });
+      acRender();
+    }
+    function acRender() {
+      const pl = ac.part.length;
+      acList.innerHTML = ac.items.map((it, i) =>
+        '<div class="ac-item' + (i === ac.sel ? " sel" : "") + '" data-i="' + i + '" role="option">' +
+        '<span class="ac-k k-' + it[1] + '" title="' + it[1] + '">' + (KIND[it[1]] || "·") + "</span>" +
+        '<span class="ac-n"><b>' + esc(it[0].slice(0, pl)) + "</b>" + esc(it[0].slice(pl)) + "</span>" +
+        '<span class="ac-d">' + (it[2] === it[1] ? "" : esc(it[2])) + "</span></div>").join("");
+      acBox.classList.remove("hidden");
+      acShowDoc(); acPlace();
+    }
+    function acShowDoc() {
+      const it = ac.items[ac.sel];
+      let html = "";
+      if (it && (it[1] === "function" || it[1] === "class")) {
+        const d = sigData(ac.base + it[0]);
+        if (d) html = '<div class="sig">' + esc(d.name) + "(" + d.params.map(esc).join(", ") + ")</div>" +
+          (d.doc ? '<div class="doc">' + esc(d.doc) + "</div>" : "");
+      } else if (it && it[1] !== "keyword" && it[1] !== "word" && it[2] && it[2] !== it[1]) {
+        html = '<div class="sig">' + esc(it[0]) + ": " + esc(it[2]) + "</div>";
+      }
+      acDoc.innerHTML = html;
+      acDoc.classList.toggle("hidden", !html);
+      const el = acList.children[ac.sel];
+      if (el) el.scrollIntoView({ block: "nearest" });
+    }
+    function acPlace() {
+      const p = caretXY(ac.start), h = acBox.offsetHeight, w = acBox.offsetWidth;
+      let top = p.y + LH + 2;
+      if (top + h > window.innerHeight - 4) top = Math.max(4, p.y - h - 2);
+      acBox.style.top = top + "px";
+      acBox.style.left = Math.max(4, Math.min(p.x - 30, window.innerWidth - w - 4)) + "px";
+    }
+    function acMove(d) {
+      ac.sel = (ac.sel + d + ac.items.length) % ac.items.length;
+      acList.querySelectorAll(".sel").forEach((e) => e.classList.remove("sel"));
+      acList.children[ac.sel].classList.add("sel");
+      acShowDoc();
+    }
+    function acAccept() {
+      const it = ac.items[ac.sel];
+      if (!it) return acClose();
+      ed.setSelectionRange(ac.start, ed.selectionStart);
+      ac.suppress = true; insert(it[0]); ac.suppress = false;
+      acClose();
+    }
+    acList.addEventListener("click", (ev) => {
+      const el = ev.target.closest(".ac-item"); if (!el) return;
+      ac.sel = +el.dataset.i; acAccept();
+    });
+
+    // ---------------- parameter hints ----------------
+    function sigData(expr) {
+      if (sig.cache.has(expr)) return sig.cache.get(expr);
+      let d = null;
+      try { d = JSON.parse(pySignature(expr, ed.value, pkgOf(ed.value))); } catch (e) { d = null; }
+      sig.cache.set(expr, d);
+      return d;
+    }
+    function sigClose() { if (sig.open) { sig.open = false; tip.classList.add("hidden"); } }
+    // find the call the caret is in (on this line) → {callee, calleeAt, index, kw}
+    function callAtCaret(before) {
+      const stack = [];
+      let q = null;
+      for (let i = 0; i < before.length; i++) {
+        const c = before[i];
+        if (q) { if (c === "\\") i++; else if (before.startsWith(q, i)) { i += q.length - 1; q = null; } continue; }
+        if (c === "#") return null;
+        if (c === '"' || c === "'") { q = before.startsWith(c.repeat(3), i) ? c.repeat(3) : c; i += q.length - 1; continue; }
+        if ("([{".includes(c)) stack.push({ c, i, commas: 0, last: i });
+        else if (")]}".includes(c)) stack.pop();
+        else if (c === "," && stack.length) { const t = stack[stack.length - 1]; t.commas++; t.last = i; }
+      }
+      if (q) return null;
+      for (let k = stack.length - 1; k >= 0; k--) {
+        const f = stack[k];
+        if (f.c !== "(") continue;
+        const m = before.slice(0, f.i).match(/(?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*$/);
+        if (!m || PY_KW.has(m[0])) return null;
+        const arg = before.slice(f.last + 1);
+        const kw = k === stack.length - 1 ? (arg.match(/^\s*([A-Za-z_]\w*)\s*=(?!=)/) || [])[1] : undefined;
+        return { callee: m[0], calleeAt: f.i - m[0].length, index: f.commas, kw };
+      }
+      return null;
+    }
+    function sigUpdate(trigger) {
+      if (!sig.open && !trigger) return;
+      if (!pyReady() || ed.selectionStart !== ed.selectionEnd) return sigClose();
+      const { ls, before } = lineBefore();
+      const call = callAtCaret(before);
+      if (!call) return sigClose();
+      const d = sigData(call.callee);
+      if (!d || !d.params) return sigClose();
+      let act = call.kw ? d.params.findIndex((p) => p.replace(/^\*+/, "").split(/[:=]/)[0].trim() === call.kw) : -1;
+      if (act < 0 && !call.kw) {
+        const star = d.params.findIndex((p) => /^\*[^*]/.test(p));
+        act = Math.min(call.index, star >= 0 && call.index >= star ? star : d.params.length - 1);
+      }
+      tip.innerHTML = '<div class="sig">' + esc(d.name) + "(" +
+        d.params.map((p, i) => (i === act ? "<b>" + esc(p) + "</b>" : esc(p))).join(", ") + ")</div>" +
+        (d.doc ? '<div class="doc">' + esc(d.doc) + "</div>" : "");
+      tip.classList.remove("hidden"); sig.open = true;
+      const p = caretXY(ls + call.calleeAt), h = tip.offsetHeight, w = tip.offsetWidth;
+      let top = p.y - h - 4;
+      if (top < 4) top = p.y + LH + 4;
+      tip.style.top = top + "px";
+      tip.style.left = Math.max(4, Math.min(p.x - 10, window.innerWidth - w - 4)) + "px";
+    }
+    function suggestReset() { acClose(); sigClose(); sig.cache.clear(); }
+
+    // ---------------- wiring ----------------
+    ed.addEventListener("input", (ev) => {
+      if (ac.suppress) return;
+      const t = ev.inputType || "", d = ev.data || "";
+      if (t === "insertText" && /^[\w.]$/.test(d)) acQuery(false);
+      else if (t.startsWith("delete") && ac.open) acQuery(false);
+      else acClose();
+      sigUpdate(t === "insertText" && (d === "(" || d === ","));
+    });
+    // capture on the wrapper runs before the editor's own key handling
+    ed.parentElement.addEventListener("keydown", (ev) => {
+      if (ev.target !== ed) return;
+      const mod = ev.ctrlKey || ev.metaKey;
+      const stop = () => { ev.preventDefault(); ev.stopPropagation(); };
+      if (mod && (ev.code === "Space" || ev.key === " ")) {
+        stop();
+        if (ev.shiftKey) sigUpdate(true); else acQuery(true);
+        return;
+      }
+      if (ac.open) {
+        if (ev.key === "ArrowDown") return stop(), acMove(1);
+        if (ev.key === "ArrowUp") return stop(), acMove(-1);
+        if (ev.key === "PageDown") return stop(), acMove(Math.min(8, ac.items.length - 1 - ac.sel) || 0);
+        if (ev.key === "PageUp") return stop(), acMove(-Math.min(8, ac.sel) || 0);
+        if (((ev.key === "Enter" && !mod) || ev.key === "Tab") && !ev.shiftKey && !ev.altKey) return stop(), acAccept();
+        if (ev.key === "Escape") return stop(), acClose();
+        if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) acClose();
+      } else if (sig.open && ev.key === "Escape") return stop(), sigClose();
+    }, true);
+    ed.addEventListener("keyup", (ev) => { if (/^(Arrow|Home|End|Page)/.test(ev.key)) sigUpdate(false); });
+    ed.addEventListener("mousedown", acClose);
+    ed.addEventListener("mouseup", () => sigUpdate(false));
+    ed.addEventListener("blur", () => { acClose(); sigClose(); });
+    ed.addEventListener("scroll", () => { if (ac.open) acPlace(); if (sig.open) sigUpdate(false); });
+    window.addEventListener("resize", () => { acClose(); sigClose(); });
+
+    // ================================================================
     //  Run
     // ================================================================
     let running = false, model = null, lastRun = null;
@@ -1031,6 +1461,7 @@ function bridgeFigure(m, show) {
 
     async function run() {
       if (running) return;
+      suggestReset();
       if (lib.midas === "error" || lib.plotly === "error") return;
       if (lib.midas !== "ready" || lib.plotly !== "ready") {
         if (!pendingRun) {

@@ -76,9 +76,36 @@ MAPI_KEY('eyJ1ciI6InN1bWl0QG1pZGFzaXQuY29tIiwicGciO252a81571d')
 `LOC`: (x,y,z) Coordinates of the node in tuple.     
 `AXIS`: Local direction of the node eg. `[(1,0,0),(0,1,0),(0,0,1)]` represent local X,Y,Z respectively. Created by `bLocalAxis` option of Beam element.        
 
+
 ### Retrieve Node by ID
 
 `nodeByID(id:int)` : Returns `NODE` object with given ID.
+
+
+### Closest Node
+
+`closestNode(point_location)` : Returns `NODE` object closest to the given location (x,y,z).
+
+
+### Nodes within Radius
+
+`nodesInRadius(point_location, radius: float = 0, output: Literal['ID','NODE'] = 'ID', includeSelf: bool = False , bDistOutput=False)` 
+
+Return Node IDs or Node objects within a certain radius from a point.   
+
+- point_location (list[float] | Node | int):
+    - ``[x, y, z]`` — centre of the search sphere.
+    - ``Node`` object — search around that node's coordinates.
+    - ``int`` (node ID) — search around the node with that ID.
+
+- radius (float): Search radius in model units. Default ``0`` (returns only coincident nodes).
+
+- output (Literal['ID', 'NODE']): Return format.
+    - ``'ID'`` (default) → list of integer node IDs.
+    - ``'NODE'`` → list of ``Node`` objects.
+
+- includeSelf (bool): When ``point_location`` is a ``Node`` or ID,
+    include that node itself in the result. Default ``False``.
 
 #### Class Attributes
 
