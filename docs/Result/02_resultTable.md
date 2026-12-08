@@ -151,7 +151,7 @@ Fetches Reaction result tables (Global, Local, or Surface Spring).
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["DL(ST)", "LL(ST)"]`. Default: All load cases.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `FX`, `FY`, `FZ`, `MX`, `MY`, `MZ`, `Mb`, `Node`, `Load`, `Fx`, `Fy`, `Fz`, `Mx`, `My`, `Mz`, `Stage`, `Step`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -192,7 +192,7 @@ Fetches Displacement result tables (Global or Local).
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["Self(ST)", "Wind(ST)"]`. Default: All load cases.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Node`, `Load`, `DX`, `DY`, `DZ`, `RX`, `RY`, `RZ`, `RW`, `Stage`, `Step`, `Dx`, `Dy`, `Dz`, `Rx`, `Ry`, `Rz`, `Rw`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -239,7 +239,7 @@ Fetches Truss Force result tables.
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["DL(ST)", "LL(ST)"]`. Default: All load cases.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Stage`, `Step`, `Force-I`, `Force-J`   
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -273,7 +273,7 @@ Fetches Truss Stress result tables.
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["DL(ST)", "LL(ST)"]`. Default: All load cases.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Stress-I`, `Stress-J`, `Stage`, `Step`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -311,7 +311,7 @@ Fetches standard Beam Force result tables.
 
 - **`parts`** (`list[str]`): Element parts: `["PartI", "Part1/4", "PartJ"]`, etc. Default: `["PartI", "PartJ"]`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Part`, `Axial`, `Shear-y`, `Shear-z`, `Torsion`, `Moment-y`, `Moment-z`, `Bi-Moment`, `T-Moment`, `W-Moment`, `Stage`, `Step`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -346,11 +346,11 @@ Fetches Beam Force (View by Max Value) result tables.
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["STLENV_STR(CB:max)"]`. Default: All load cases.
 
-- **`items`** (`list[str]`): Items to display: `["Axial", "Shear-y", "Moment-z"]`, etc. Default: `['all']`.
+- **`items`** (`list[str]`): Items to display: `['Axial', 'Shear-y', 'Shear-z', 'Torsion', 'Moment-y', 'Moment-z']`, etc. Default: `['all']`.
 
 - **`parts`** (`list[str]`): Element parts: `["PartI", "Part1/4", "PartJ"]`, etc. Default: `["PartI", "PartJ"]`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Part`, `Axial`, `Shear-y`, `Shear-z`, `Torsion`, `Moment-y`, `Moment-z`, `Bi-Moment`, `T-Moment`, `W-Moment`, `Stage`, `Step`, `Component`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -388,7 +388,7 @@ Fetches Beam Force (Static Prestress) result tables.
 
 - **`parts`** (`list[str]`): Element parts: `["PartI", "PartJ"]`, etc. Default: `["PartI", "PartJ"]`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Part`, `Type`, `Axial`, `Shear-z`, `Moment-y`    
 
 - **`options`** (`TableOptions`): Optional. Table options object for formatting and output settings.
 
@@ -422,7 +422,7 @@ Fetches standard Beam Stress result tables.
 
 - **`parts`** (`list[str]`): Element parts: `["PartI", "PartJ"]`, etc. Default: `["PartI", "PartJ"]`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Part`, `Axial`, `Shear-y`, `Shear-z`, `Bend(+y)`, `Bend(-y)`, `Bend(+z)`, `Bend(-z)`, `Cb(min/max)`, `Cb1(-y+z)`, `Cb2(+y+z)`, `Cb3(+y-z)`, `Cb4(-y-z)`, `Stage`, `Step`, `Sax(Warping)`, `Ssy(Mt)`, `Ssy(Mw)`, `Ssz(Mt)`, `Ssz(Mw)`, `Cb(Ssy)`, `Cb(Ssz)`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -456,11 +456,11 @@ Fetches Beam Stress (View by Max Value) result tables.
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["STLENV_SER(CB:max)"]`. Default: All load cases.
 
-- **`items`** (`list[str]`): Items to display: `["Axial", "Shear-y", "Bend(+y)"]`, etc. Default: `['all']`.
+- **`items`** (`list[str]`): Items to display: `["Axial", "Shear-y", "Shear-z", "Bend(+y)", "Bend(-y)", "Bend(+z)", "Bend(-z)"]`, etc. Default: `['all']`.
 
 - **`parts`** (`list[str]`): Element parts: `["PartI", "PartJ"]`, etc. Default: `["PartI", "PartJ"]`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Part`, `Axial`, `Shear-y`, `Shear-z`, `Bend(+y)`, `Bend(-y)`, `Bend(+z)`, `Bend(-z)`, `Cb(min/max)`, `Cb1(-y+z)`, `Cb2(+y+z)`, `Cb3(+y-z)`, `Cb4(-y-z)`, `Stage`, `Step`, `Component`, `Sax(Warping)`, `Ssy(Mt)`, `Ssy(Mw)`, `Ssz(Mt)`, `Ssz(Mw)`, `Cb(Ssy)`, `Cb(Ssz)`     
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -496,9 +496,9 @@ Fetches Beam Stress (7th DOF) result tables.
 
 - **`parts`** (`list[str]`): Element parts: `["PartI", "PartJ"]`, etc. Default: `["PartI", "PartJ"]`.
 
-- **`section_position`** (`list[str]`): Section positions: `["Pos-1", "Pos-4", "Max"]`, etc. Default: `['Max']`.
+- **`section_position`** (`list[str]`): Section positions: `["Pos-1", "Pos-2", "Pos-3", "Pos-4", "Max"]`, etc. Default: `['Max']`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Part`, `Axial`, `Shear-y`, `Shear-z`, `Bend(+y)`, `Bend(-y)`, `Bend(+z)`, `Bend(-z)`, `Cb(min/max)`, `Cb1(-y+z)`, `Cb2(+y+z)`, `Cb3(+y-z)`, `Cb4(-y-z)`, `Stage`, `Step`, `SectionPosition`, `Sax(Warping)`, `Ssy(Mt)`, `Ssy(Mw)`, `Ssz(Mt)`, `Ssz(Mw)`, `Cb(Ssy)`, `Cb(Ssz)`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -536,7 +536,7 @@ Fetches Beam Stress (PSC) result tables.
 
 - **`section_position`** (`list[str]`): Section positions: `["Pos-1", "Pos-10", "Max", "Min", "All"]`. Default: `['All']`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Stage`, `Step`, `Part`, `SectionPosition`, `Sig-xx(Axial)`, `Sig-xx(Moment-y)`, `Sig-xx(Moment-z)`, `Sig-xx(Bar)`, `Sig-xx(Summation)`, `Sig-zz`, `Sig-xz(shear)`, `Sig-xz(torsion)`, `Sig-xz(bar)`, `Sig-Is(shear)`, `Sig-Is(shear+torsion)`, `Sig-Ps(Max)`, `Sig-Ps(Min)`   
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -574,8 +574,7 @@ Fetches Beam Stress (7th DOF PSC) result tables.
 
 - **`section_position`** (`list[str]`): Section positions: `["Pos-1", "Pos-10", "Max", "Min", "All"]`. Default: `['All']`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
-
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Stage`, `Step`, `Part`, `SectionPosition`, `Sax(Warping)`, `Ssy(Mt)`, `Ssy(Mw)`, `Ssz(Mt)`, `Ssz(Mw)`, `Combined(Ssy)`, `Combined(Ssz)`   
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
 - **`options`** (`TableOptions`): Optional. Table options object for formatting and output settings.
@@ -612,7 +611,7 @@ Fetches Beam Stress (Equivalent) result tables.
 
 - **`section_position`** (`list[str]`): Section positions: `["Maximum", "1", "12"]`, etc. Default: `['Maximum']`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Stage`, `Step`, `Part`, `SectionPosition`, `Normal`, `Tau_xy`, `Tau_xz`, `Von-Mises`, `Max-Shear`, `Princ.(max)`, `Princ.(min)`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -646,7 +645,7 @@ Fetches Plate Force (Local or Global) result tables.
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["DL(ST)"]`. Default: All load cases.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Stage`, `Step`, `Node`, `Fx`, `Fy`, `Fz`, `Mx`, `My`, `Mz`   
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -685,7 +684,7 @@ Fetches Plate Force (Unit Length) for Local or Global coordinates.
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["DL(ST)"]`. Default: All load cases.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Node`, `Fxx`, `Fyy`, `Fxy`, `Fmax`, `Fmin`, `Angle`, `Mxx`, `Myy`, `Mxy`, `Mmax`, `Mmin`, `Vxx`, `Vyy`   
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -729,9 +728,9 @@ Fetches Plate Force (Unit Length, View by Max Value) for Local or Global coordin
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["STLENV_STR(CB:max)"]`. Default: All load cases.
 
-- **`items`** (`list[str]`): Items to display: `["Fxx", "Fyy", "Mxx"]`, etc. Default: `['all']`.
+- **`items`** (`list[str]`): Items to display: `[ "Fxx", "Fyy", "Fxy", "Mxx", "Myy", "Mxy", "Vxx", "Vyy"]`, etc. Default: `['all']`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Index`, `Elem`, `Load`, `Node`, `Component`, `Fxx`, `Fyy`, `Fxy`, `Mxx`, `Myy`, `Mxy`, `Vxx`, `Vyy`   
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -774,7 +773,7 @@ Fetches Plate Force (Unit Length, W-A Moment) result tables.
 
 - **`loadcase`** (`list[str]`): Optional. List of load case names. Example: `["DL(ST)"]`. Default: All load cases.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Elem`, `Load`, `Node`, `Ma`, `Mb`, `Mab`, `W-AMomentTopDir.1`, `W-AMomentTopDir.2`, `W-AMomentBotDir.1`, `W-AMomentBotDir.2`, `Stage`, `Step`   
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
@@ -1087,7 +1086,7 @@ Fetches Time History Displacement (Node) result tables.
 
 - **`step_interval`** (`int`): Time interval (STEPS). Default: `1`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Node`, `Load`, `Time/Step`, `Dx`, `Dy`, `Dz`, `Rx`, `Ry`, `Rz`   
 
 - **`ref_pt`** (`str`): Reference point (Method 1). Options: `Ground`, `AddGroundMotion`. Default: `Ground`. Ignored if `anr_node` is provided.
 
@@ -1131,7 +1130,7 @@ Fetches Time History Velocity (Node) result tables.
 
 - **`step_interval`** (`int`): Time interval (STEPS). Default: `1`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`.  Available: `Node`, `Load`, `Time/Step`, `Dx`, `Dy`, `Dz`, `Rx`, `Ry`, `Rz`   
 
 - **`ref_pt`** (`str`): Reference point (Method 1). Options: `Ground`, `AddGroundMotion`. Default: `Ground`. Ignored if `anr_node` is provided.
 
@@ -1175,7 +1174,7 @@ Fetches Time History Acceleration (Node) result tables.
 
 - **`step_interval`** (`int`): Time interval (STEPS). Default: `1`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`.
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Node`, `Load`, `Time/Step`, `Dx`, `Dy`, `Dz`, `Rx`, `Ry`, `Rz`  
 
 - **`ref_pt`** (`str`): Reference point (Method 1). Options: `Ground`, `AddGroundMotion`. Default: `Ground`. Ignored if `anr_node` is provided.
 
