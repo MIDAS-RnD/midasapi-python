@@ -730,7 +730,7 @@ Fetches Plate Force (Unit Length, View by Max Value) for Local or Global coordin
 
 - **`items`** (`list[str]`): Items to display: `[ "Fxx", "Fyy", "Fxy", "Mxx", "Myy", "Mxy", "Vxx", "Vyy"]`, etc. Default: `['all']`.
 
-- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Index`, `Elem`, `Load`, `Node`, `Component`, `Fxx`, `Fyy`, `Fxy`, `Mxx`, `Myy`, `Mxy`, `Vxx`, `Vyy`   
+- **`components`** (`list[str]`): Table components to include. Default: `['all']`. Available: `Index`, `Elem`, `Load`, `Node`, `Component`, `Fxx`, `Fyy`, `Fxy`, `Mxx`, `Myy`, `Mxy`, `Vxx`, `Vyy`    
 
 - **`cs_stage`** (`list` or `'all'`): Optional. Construction Stage options. Default: `[]`.
 
